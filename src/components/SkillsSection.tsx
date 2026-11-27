@@ -165,27 +165,31 @@ export const SkillsSection: React.FC = () => {
       ref={sectionRef}
       id="skills"
       data-section-index="3"
-      className="relative py-20 sm:py-28 lg:py-36"
+      className="relative py-14 sm:py-20 lg:py-24"
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-        <div className="skills-header-reveal flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 lg:mb-12">
+        <div className="skills-header-reveal flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-7 sm:mb-9 lg:mb-10">
           <div>
-            <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-cyanlux mb-3.5">
+            <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-cyanlux mb-3">
               <span>04 / Interactive 3D Prism Lab</span>
               <span className="text-slate-500">&middot;</span>
               <span className="text-champagne">Neural Matrix</span>
             </div>
-            <h2 className="font-serif section-heading text-3xl sm:text-4xl lg:text-[3.25rem] font-semibold text-slate-50 mb-3">
+            <h2 className="font-serif section-heading text-3xl sm:text-4xl lg:text-[3.25rem] font-semibold text-slate-50 mb-2.5">
               Core <em className="italic font-medium text-cyanlux">Competencies</em>
             </h2>
-            <p className="text-sm sm:text-base text-slate-300 leading-[1.7] max-w-2xl">
+            <p className="text-sm sm:text-base text-slate-300 leading-[1.68] max-w-2xl">
               Flagship commercial pillars immediately visible for rapid scanning, paired with
               interactive 3D prisms for specialized capabilities.
             </p>
           </div>
 
           <div className="flex flex-col items-start lg:items-end gap-2">
-            <div className="flex flex-wrap gap-2" role="group" aria-label="Filter Specialized Competencies">
+            <div
+              className="flex flex-wrap gap-1.5 sm:gap-2"
+              role="group"
+              aria-label="Filter Specialized Competencies"
+            >
               {FILTER_OPTIONS.map((opt) => {
                 const active = filter === opt.value;
                 return (
@@ -194,7 +198,7 @@ export const SkillsSection: React.FC = () => {
                     type="button"
                     aria-pressed={active}
                     onClick={() => handleFilterChange(opt.value)}
-                    className={`skill-filter-btn rounded-xl px-4 py-2.5 font-mono text-xs uppercase tracking-wider border transition-all min-h-[44px] ${
+                    className={`skill-filter-btn rounded-xl px-3 py-2 sm:px-4 sm:py-2.5 font-mono text-[11px] sm:text-xs uppercase tracking-wider border transition-all min-h-[38px] sm:min-h-[44px] ${
                       active
                         ? 'bg-gradient-to-r from-cobalt to-cyanlux text-white border-transparent'
                         : 'bg-obsidian/90 text-slate-300 border-white/[0.1] hover:border-cyanlux/50 hover:text-white'
@@ -207,7 +211,7 @@ export const SkillsSection: React.FC = () => {
             </div>
             <span
               id="skills-count-status"
-              className="font-mono text-[11px] uppercase tracking-[0.14em] text-slate-400"
+              className="font-mono text-[10.5px] sm:text-[11px] uppercase tracking-[0.14em] text-slate-400"
               aria-live="polite"
             >
               Showing {visibleSkills.length} of {VERIFIED_SKILLS.length} specialized capabilities (+
@@ -220,73 +224,73 @@ export const SkillsSection: React.FC = () => {
         <TechStackMarquee />
 
         {/* TOP 3 FLAGSHIP PILLARS */}
-        <div className="skills-pillars-grid grid grid-cols-1 lg:grid-cols-3 gap-6 mb-9">
-          <article className="skills-pillar-card obsidian-card spotlight-surface spotlight-gold rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+        <div className="skills-pillars-grid grid grid-cols-1 lg:grid-cols-3 gap-3.5 sm:gap-5 lg:gap-6 mb-5 sm:mb-8">
+          <article className="skills-pillar-card obsidian-card spotlight-surface spotlight-gold rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-7 flex flex-col justify-between">
             <div>
-              <div className="flex items-center justify-between gap-3 mb-5">
+              <div className="flex items-center justify-between gap-3 mb-3 sm:mb-5">
                 <span className="font-mono text-[10px] uppercase tracking-[0.15em] px-2.5 py-1 rounded-full bg-champagne/12 border border-champagne/35 text-champagne font-semibold">
                   Flagship Pillar 01
                 </span>
-                <div className="w-10 h-10 rounded-xl bg-champagne/15 border border-champagne/35 text-champagne flex items-center justify-center shrink-0">
-                  <Briefcase className="w-5 h-5" aria-hidden="true" />
+                <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-champagne/15 border border-champagne/35 text-champagne flex items-center justify-center shrink-0">
+                  <Briefcase className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
                 </div>
               </div>
-              <h3 className="font-serif card-heading text-2xl font-semibold text-slate-50 mb-3">
+              <h3 className="font-serif card-heading text-lg sm:text-2xl font-semibold text-slate-50 mb-1.5 sm:mb-3">
                 Sales &amp; Key Account Management
               </h3>
-              <p className="text-sm text-slate-300 leading-relaxed">
+              <p className="text-[13.5px] sm:text-sm text-slate-300 leading-[1.58] sm:leading-relaxed">
                 Primary point of contact for strategic technology client portfolios&mdash;building
                 executive trust, protecting satisfaction, and driving sustainable account expansion.
               </p>
             </div>
-            <div className="pt-4 mt-6 border-t border-white/[0.08] font-mono text-[11px] text-champagne/90">
+            <div className="pt-3 mt-3.5 sm:pt-4 sm:mt-6 border-t border-white/[0.08] font-mono text-[10.5px] sm:text-[11px] text-champagne/90">
               Portfolio Stewardship &middot; Retention &amp; Growth
             </div>
           </article>
 
-          <article className="skills-pillar-card obsidian-card spotlight-surface rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+          <article className="skills-pillar-card obsidian-card spotlight-surface rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-7 flex flex-col justify-between">
             <div>
-              <div className="flex items-center justify-between gap-3 mb-5">
+              <div className="flex items-center justify-between gap-3 mb-3 sm:mb-5">
                 <span className="font-mono text-[10px] uppercase tracking-[0.15em] px-2.5 py-1 rounded-full bg-cyanlux/12 border border-cyanlux/35 text-cyanlux font-semibold">
                   Flagship Pillar 02
                 </span>
-                <div className="w-10 h-10 rounded-xl bg-cyanlux/15 border border-cyanlux/35 text-cyanlux flex items-center justify-center shrink-0">
-                  <TrendingUp className="w-5 h-5" aria-hidden="true" />
+                <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-cyanlux/15 border border-cyanlux/35 text-cyanlux flex items-center justify-center shrink-0">
+                  <TrendingUp className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
                 </div>
               </div>
-              <h3 className="font-serif card-heading text-2xl font-semibold text-slate-50 mb-3">
+              <h3 className="font-serif card-heading text-lg sm:text-2xl font-semibold text-slate-50 mb-1.5 sm:mb-3">
                 Business Development &amp; Pipeline
               </h3>
-              <p className="text-sm text-slate-300 leading-relaxed">
+              <p className="text-[13.5px] sm:text-sm text-slate-300 leading-[1.58] sm:leading-relaxed">
                 Drives new business acquisition across IT &amp; tech services, structures
                 disciplined CRM deal pipelines, and supports commercial reporting for agency
                 leadership.
               </p>
             </div>
-            <div className="pt-4 mt-6 border-t border-white/[0.08] font-mono text-[11px] text-cyanlux/90">
+            <div className="pt-3 mt-3.5 sm:pt-4 sm:mt-6 border-t border-white/[0.08] font-mono text-[10.5px] sm:text-[11px] text-cyanlux/90">
               Opportunity Mapping &middot; Deal Forecasting
             </div>
           </article>
 
-          <article className="skills-pillar-card obsidian-card spotlight-surface spotlight-cobalt rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+          <article className="skills-pillar-card obsidian-card spotlight-surface spotlight-cobalt rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-7 flex flex-col justify-between">
             <div>
-              <div className="flex items-center justify-between gap-3 mb-5">
+              <div className="flex items-center justify-between gap-3 mb-3 sm:mb-5">
                 <span className="font-mono text-[10px] uppercase tracking-[0.15em] px-2.5 py-1 rounded-full bg-cobalt/20 border border-cobalt/45 text-blue-300 font-semibold">
                   Flagship Pillar 03
                 </span>
-                <div className="w-10 h-10 rounded-xl bg-cobalt/20 border border-cobalt/45 text-blue-300 flex items-center justify-center shrink-0">
-                  <Users className="w-5 h-5" aria-hidden="true" />
+                <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-cobalt/20 border border-cobalt/45 text-blue-300 flex items-center justify-center shrink-0">
+                  <Users className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
                 </div>
               </div>
-              <h3 className="font-serif card-heading text-2xl font-semibold text-slate-50 mb-3">
+              <h3 className="font-serif card-heading text-lg sm:text-2xl font-semibold text-slate-50 mb-1.5 sm:mb-3">
                 Client Relationship Management
               </h3>
-              <p className="text-sm text-slate-300 leading-relaxed">
+              <p className="text-[13.5px] sm:text-sm text-slate-300 leading-[1.58] sm:leading-relaxed">
                 Cultivates durable long-term client partnerships centered on clear communication,
                 cross-functional accountability, and measurable business outcomes.
               </p>
             </div>
-            <div className="pt-4 mt-6 border-t border-white/[0.08] font-mono text-[11px] text-blue-300/90">
+            <div className="pt-3 mt-3.5 sm:pt-4 sm:mt-6 border-t border-white/[0.08] font-mono text-[10.5px] sm:text-[11px] text-blue-300/90">
               Executive Trust &middot; Long-Term Partnerships
             </div>
           </article>
@@ -296,7 +300,7 @@ export const SkillsSection: React.FC = () => {
         <div
           ref={gridRef}
           id="skills-prism-grid"
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-5 lg:gap-6"
         >
           {visibleSkills.map((sk) => {
             const globalIndex = VERIFIED_SKILLS.findIndex((item) => item.title === sk.title);
@@ -321,25 +325,27 @@ export const SkillsSection: React.FC = () => {
                     }
                   }}
                 >
-                  <div className="prism-face obsidian-card spotlight-surface p-6 flex flex-col justify-between">
+                  <div className="prism-face obsidian-card spotlight-surface p-4 sm:p-6 flex flex-col justify-between">
                     <div>
-                      <div className="flex items-center justify-between gap-2 mb-4">
+                      <div className="flex items-center justify-between gap-2 mb-2.5 sm:mb-4">
                         <span
-                          className={`font-mono text-[10px] uppercase tracking-[0.14em] px-2.5 py-1 rounded-full border ${BADGE_THEME[sk.cat]}`}
+                          className={`font-mono text-[10px] uppercase tracking-[0.14em] px-2.5 py-0.5 sm:py-1 rounded-full border ${BADGE_THEME[sk.cat]}`}
                         >
                           {sk.catLabel}
                         </span>
-                        <div className="w-9 h-9 rounded-xl bg-white/[0.05] border border-white/10 text-slate-200 flex items-center justify-center shrink-0">
+                        <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-white/[0.05] border border-white/10 text-slate-200 flex items-center justify-center shrink-0">
                           {renderSkillIcon(sk.icon)}
                         </div>
                       </div>
-                      <h3 className="font-serif card-heading text-xl font-semibold text-slate-50 mb-2">
+                      <h3 className="font-serif card-heading text-[17px] sm:text-xl font-semibold text-slate-50 mb-1.5 sm:mb-2">
                         {sk.title}
                       </h3>
-                      <p className="text-sm text-slate-300 leading-relaxed">{sk.summary}</p>
+                      <p className="text-[13px] sm:text-sm text-slate-300 leading-[1.52] sm:leading-relaxed">
+                        {sk.summary}
+                      </p>
                     </div>
 
-                    <div className="flex items-center justify-between pt-4 mt-4 border-t border-white/[0.08]">
+                    <div className="flex items-center justify-between pt-2.5 mt-3 sm:pt-4 sm:mt-4 border-t border-white/[0.08]">
                       <span className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
                         0{globalIndex + 1} / 06
                       </span>
@@ -350,20 +356,22 @@ export const SkillsSection: React.FC = () => {
                     </div>
                   </div>
 
-                  <div className="prism-face prism-back bg-gradient-to-br from-[#0F1B33] via-[#0A0F1C] to-[#06080E] border border-cyanlux/40 shadow-cyan-soft p-6 flex flex-col justify-between">
+                  <div className="prism-face prism-back bg-gradient-to-br from-[#0F1B33] via-[#0A0F1C] to-[#06080E] border border-cyanlux/40 shadow-cyan-soft p-4 sm:p-6 flex flex-col justify-between">
                     <div>
-                      <div className="flex items-center justify-between mb-3">
+                      <div className="flex items-center justify-between mb-2 sm:mb-3">
                         <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-champagne">
                           Executive Context
                         </span>
-                        <Sparkles className="w-4 h-4 text-cyanlux" aria-hidden="true" />
+                        <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-cyanlux" aria-hidden="true" />
                       </div>
-                      <h4 className="font-serif card-heading text-lg font-semibold text-white mb-2.5">
+                      <h4 className="font-serif card-heading text-base sm:text-lg font-semibold text-white mb-1.5 sm:mb-2.5">
                         {sk.title}
                       </h4>
-                      <p className="text-sm text-slate-200 leading-relaxed">{sk.detail}</p>
+                      <p className="text-[12.5px] sm:text-sm text-slate-200 leading-[1.5] sm:leading-relaxed">
+                        {sk.detail}
+                      </p>
                     </div>
-                    <div className="flex items-center justify-end pt-3 border-t border-white/[0.08]">
+                    <div className="flex items-center justify-end pt-2.5 sm:pt-3 border-t border-white/[0.08]">
                       <span className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-slate-300">
                         <Undo2 className="w-3 h-3" aria-hidden="true" />
                         <span>Flip Back</span>

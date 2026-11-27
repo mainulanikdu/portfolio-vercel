@@ -198,11 +198,11 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
       ref={sectionRef}
       id="contact"
       data-section-index="5"
-      className="relative py-20 sm:py-28 lg:py-36 pb-28 lg:pb-24"
+      className="relative pt-14 sm:pt-20 lg:pt-24 pb-24 lg:pb-20"
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-        <div className="contact-header-reveal mb-12 lg:mb-14">
-          <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-cyanlux mb-3.5">
+        <div className="contact-header-reveal mb-9 lg:mb-11">
+          <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-cyanlux mb-3">
             <span>06 / Direct Connect Hub</span>
             <span className="text-slate-500">&middot;</span>
             <span className="text-champagne">Signal Beacon</span>

@@ -29,8 +29,8 @@ export const ShowcaseGrid: React.FC<ShowcaseGridProps> = ({ onOpenRoleModal }) =
   const { scrollToHash } = useSmoothScroll();
 
   return (
-    <div className="mt-12 sm:mt-16">
-      <div className="growth-showcase-header flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
+    <div className="mt-9 sm:mt-12">
+      <div className="growth-showcase-header flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
         <div>
           <span className="block font-mono text-[11px] uppercase tracking-[0.16em] text-champagne/90 mb-1.5">
             Selected Commercial &amp; Institutional Showcases

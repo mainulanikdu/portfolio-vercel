@@ -49,12 +49,12 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({ onOpenRole
       ref={sectionRef}
       id="experience"
       data-section-index="2"
-      className="relative py-20 sm:py-28 lg:py-36"
+      className="relative py-14 sm:py-20 lg:py-24"
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-        <div className="exp-header-reveal flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14 lg:mb-16">
+        <div className="exp-header-reveal flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-10 lg:mb-12">
           <div>
-            <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-cyanlux mb-3.5">
+            <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-cyanlux mb-3">
               <span>03 / Professional Experience</span>
               <span className="text-slate-500">&middot;</span>
               <span className="text-champagne">Executive Prism</span>

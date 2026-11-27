@@ -289,10 +289,10 @@ export const Navbar: React.FC<NavbarProps> = ({
         </div>
       </header>
 
-      {/* DESKTOP BOTTOM-RIGHT 3D FORMATION HUD PILL (>= 1024px) */}
+      {/* DESKTOP BOTTOM-RIGHT 3D FORMATION HUD PILL (>= 1536px so it never overlaps 1280-1440px content) */}
       <aside
         aria-label="Active 3D Formation HUD"
-        className="hidden lg:flex fixed bottom-6 right-6 z-40 items-center gap-2.5 obsidian-card rounded-full pl-3.5 pr-1.5 py-1.5"
+        className="hidden 2xl:flex fixed bottom-5 right-5 z-40 items-center gap-2.5 obsidian-card rounded-full pl-3.5 pr-1.5 py-1.5"
       >
         <span
           className="w-2 h-2 rounded-full bg-cyanlux shadow-[0_0_10px_rgba(6,182,212,0.9)]"

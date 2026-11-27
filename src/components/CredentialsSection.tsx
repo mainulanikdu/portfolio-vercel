@@ -94,12 +94,12 @@ export const CredentialsSection: React.FC = () => {
       ref={sectionRef}
       id="credentials"
       data-section-index="4"
-      className="relative py-20 sm:py-28 lg:py-36"
+      className="relative py-14 sm:py-20 lg:py-24"
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-        <div className="cred-header-reveal flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 lg:mb-14">
+        <div className="cred-header-reveal flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-9 lg:mb-11">
           <div>
-            <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-champagne mb-3.5">
+            <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-champagne mb-3">
               <span>05 / Institutional Credentials</span>
               <span className="text-slate-500">&middot;</span>
               <span className="text-cyanlux">Prestige Crown</span>
@@ -144,7 +144,7 @@ export const CredentialsSection: React.FC = () => {
 
         {/* ACADEMIC CREDENTIALS */}
         {showEdu && (
-          <div ref={eduBlockRef} id="credentials-education-block" className="space-y-6 mb-12">
+          <div ref={eduBlockRef} id="credentials-education-block" className="space-y-5 sm:space-y-6 mb-9 sm:mb-10">
             {/* Flagship University of Dhaka Tier */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <article className="cred-edu-card obsidian-card spotlight-surface spotlight-gold rounded-3xl p-6 sm:p-8">

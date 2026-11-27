@@ -126,10 +126,10 @@ export const TechStackMarquee: React.FC = () => {
     <div
       ref={wrapperRef}
       id="skills-tech-marquee"
-      className="skills-reveal mb-10 sm:mb-12 rounded-3xl obsidian-card spotlight-surface px-4 sm:px-6 py-5"
+      className="skills-reveal mb-6 sm:mb-9 rounded-2xl sm:rounded-3xl obsidian-card spotlight-surface px-3.5 sm:px-6 py-3.5 sm:py-5"
       aria-label="Core Commercial and Information Systems Tech Stack"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 mb-4 px-1">
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-3 sm:mb-4 px-1">
         <div className="inline-flex items-center gap-2.5">
           <span className="w-1.5 h-1.5 rounded-full bg-cyanlux" aria-hidden="true" />
           <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-slate-300 font-medium">
