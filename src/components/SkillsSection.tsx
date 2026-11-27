@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { SkillCategory, VERIFIED_SKILLS, VerifiedSkill } from '../data/portfolioData';
 import { gsap, ScrollTrigger, useGSAP } from '../lib/gsap';
+import { TechStackMarquee } from './TechStackMarquee';
 
 type SkillFilter = 'all' | SkillCategory;
 
@@ -58,6 +59,70 @@ export const SkillsSection: React.FC = () => {
   const visibleSkills =
     filter === 'all' ? VERIFIED_SKILLS : VERIFIED_SKILLS.filter((sk) => sk.cat === filter);
 
+  // Staggered ScrollTrigger viewport reveals (once: true, StrictMode-safe)
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        gsap.from('.skills-header-reveal', {
+          y: 26,
+          opacity: 0,
+          duration: 0.72,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: '.skills-header-reveal',
+            start: 'top 86%',
+            once: true,
+          },
+        });
+
+        gsap.from('.skills-reveal', {
+          y: 22,
+          opacity: 0,
+          duration: 0.68,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: '#skills-tech-marquee',
+            start: 'top 88%',
+            once: true,
+          },
+        });
+
+        gsap.from('.skills-pillar-card', {
+          y: 28,
+          opacity: 0,
+          duration: 0.74,
+          stagger: 0.11,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: '.skills-pillars-grid',
+            start: 'top 86%',
+            once: true,
+          },
+        });
+
+        gsap.from('.skills-prism-card', {
+          y: 26,
+          opacity: 0,
+          duration: 0.68,
+          stagger: 0.08,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: '#skills-prism-grid',
+            start: 'top 86%',
+            once: true,
+          },
+        });
+      });
+    },
+    { scope: sectionRef }
+  );
+
+  // Filter switch stagger animation
   useGSAP(
     () => {
       if (isFirstRender.current) {
@@ -103,7 +168,7 @@ export const SkillsSection: React.FC = () => {
       className="relative py-20 sm:py-28 lg:py-36"
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-        <div className="reveal-3d flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 lg:mb-14">
+        <div className="skills-header-reveal flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 lg:mb-12">
           <div>
             <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-cyanlux mb-3.5">
               <span>04 / Interactive 3D Prism Lab</span>
@@ -132,7 +197,7 @@ export const SkillsSection: React.FC = () => {
                     className={`skill-filter-btn rounded-xl px-4 py-2.5 font-mono text-xs uppercase tracking-wider border transition-all min-h-[44px] ${
                       active
                         ? 'bg-gradient-to-r from-cobalt to-cyanlux text-white border-transparent'
-                        : 'bg-obsidian/90 text-slate-300 border-white/15 hover:border-cyanlux/50 hover:text-white'
+                        : 'bg-obsidian/90 text-slate-300 border-white/[0.1] hover:border-cyanlux/50 hover:text-white'
                     }`}
                   >
                     {opt.label}
@@ -151,9 +216,12 @@ export const SkillsSection: React.FC = () => {
           </div>
         </div>
 
+        {/* Seamless Infinite Core Tech Stack Marquee (Smooth Pause on Hover) */}
+        <TechStackMarquee />
+
         {/* TOP 3 FLAGSHIP PILLARS */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-9">
-          <article className="reveal-3d obsidian-card spotlight-surface spotlight-gold rounded-3xl p-6 sm:p-7 border-champagne/30 flex flex-col justify-between">
+        <div className="skills-pillars-grid grid grid-cols-1 lg:grid-cols-3 gap-6 mb-9">
+          <article className="skills-pillar-card obsidian-card spotlight-surface spotlight-gold rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between gap-3 mb-5">
                 <span className="font-mono text-[10px] uppercase tracking-[0.15em] px-2.5 py-1 rounded-full bg-champagne/12 border border-champagne/35 text-champagne font-semibold">
@@ -171,12 +239,12 @@ export const SkillsSection: React.FC = () => {
                 executive trust, protecting satisfaction, and driving sustainable account expansion.
               </p>
             </div>
-            <div className="pt-4 mt-6 border-t border-white/10 font-mono text-[11px] text-champagne/90">
+            <div className="pt-4 mt-6 border-t border-white/[0.08] font-mono text-[11px] text-champagne/90">
               Portfolio Stewardship &middot; Retention &amp; Growth
             </div>
           </article>
 
-          <article className="reveal-3d obsidian-card spotlight-surface rounded-3xl p-6 sm:p-7 border-cyanlux/25 flex flex-col justify-between">
+          <article className="skills-pillar-card obsidian-card spotlight-surface rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between gap-3 mb-5">
                 <span className="font-mono text-[10px] uppercase tracking-[0.15em] px-2.5 py-1 rounded-full bg-cyanlux/12 border border-cyanlux/35 text-cyanlux font-semibold">
@@ -195,12 +263,12 @@ export const SkillsSection: React.FC = () => {
                 leadership.
               </p>
             </div>
-            <div className="pt-4 mt-6 border-t border-white/10 font-mono text-[11px] text-cyanlux/90">
+            <div className="pt-4 mt-6 border-t border-white/[0.08] font-mono text-[11px] text-cyanlux/90">
               Opportunity Mapping &middot; Deal Forecasting
             </div>
           </article>
 
-          <article className="reveal-3d obsidian-card spotlight-surface rounded-3xl p-6 sm:p-7 border-cobalt/30 flex flex-col justify-between">
+          <article className="skills-pillar-card obsidian-card spotlight-surface spotlight-cobalt rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between gap-3 mb-5">
                 <span className="font-mono text-[10px] uppercase tracking-[0.15em] px-2.5 py-1 rounded-full bg-cobalt/20 border border-cobalt/45 text-blue-300 font-semibold">
@@ -218,7 +286,7 @@ export const SkillsSection: React.FC = () => {
                 cross-functional accountability, and measurable business outcomes.
               </p>
             </div>
-            <div className="pt-4 mt-6 border-t border-white/10 font-mono text-[11px] text-blue-300/90">
+            <div className="pt-4 mt-6 border-t border-white/[0.08] font-mono text-[11px] text-blue-300/90">
               Executive Trust &middot; Long-Term Partnerships
             </div>
           </article>
@@ -236,7 +304,7 @@ export const SkillsSection: React.FC = () => {
             return (
               <div
                 key={sk.title}
-                className={`prism-scene reveal-3d ${isFlipped ? 'is-flipped' : ''}`}
+                className={`skills-prism-card prism-scene ${isFlipped ? 'is-flipped' : ''}`}
                 data-skill-cat={sk.cat}
               >
                 <div
@@ -261,7 +329,7 @@ export const SkillsSection: React.FC = () => {
                         >
                           {sk.catLabel}
                         </span>
-                        <div className="w-9 h-9 rounded-xl bg-white/[0.05] border border-white/15 text-slate-200 flex items-center justify-center shrink-0">
+                        <div className="w-9 h-9 rounded-xl bg-white/[0.05] border border-white/10 text-slate-200 flex items-center justify-center shrink-0">
                           {renderSkillIcon(sk.icon)}
                         </div>
                       </div>
@@ -271,7 +339,7 @@ export const SkillsSection: React.FC = () => {
                       <p className="text-sm text-slate-300 leading-relaxed">{sk.summary}</p>
                     </div>
 
-                    <div className="flex items-center justify-between pt-4 mt-4 border-t border-white/10">
+                    <div className="flex items-center justify-between pt-4 mt-4 border-t border-white/[0.08]">
                       <span className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
                         0{globalIndex + 1} / 06
                       </span>
@@ -282,7 +350,7 @@ export const SkillsSection: React.FC = () => {
                     </div>
                   </div>
 
-                  <div className="prism-face prism-back bg-gradient-to-br from-[#0F1B33] via-[#0A0F1C] to-[#06080E] border border-cyanlux/45 shadow-cyan-soft p-6 flex flex-col justify-between">
+                  <div className="prism-face prism-back bg-gradient-to-br from-[#0F1B33] via-[#0A0F1C] to-[#06080E] border border-cyanlux/40 shadow-cyan-soft p-6 flex flex-col justify-between">
                     <div>
                       <div className="flex items-center justify-between mb-3">
                         <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-champagne">
@@ -295,7 +363,7 @@ export const SkillsSection: React.FC = () => {
                       </h4>
                       <p className="text-sm text-slate-200 leading-relaxed">{sk.detail}</p>
                     </div>
-                    <div className="flex items-center justify-end pt-3 border-t border-white/10">
+                    <div className="flex items-center justify-end pt-3 border-t border-white/[0.08]">
                       <span className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-slate-300">
                         <Undo2 className="w-3 h-3" aria-hidden="true" />
                         <span>Flip Back</span>

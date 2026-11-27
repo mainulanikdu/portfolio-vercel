@@ -118,28 +118,6 @@ export const App: React.FC = () => {
         });
       }
 
-      // 4. Architectural 3D Unfold Section Reveals (Reduced-Motion Guarded)
-      const mm = gsap.matchMedia();
-      mm.add('(prefers-reduced-motion: no-preference)', () => {
-        gsap.utils.toArray<HTMLElement>('.reveal-3d').forEach((el) => {
-          gsap.from(el, {
-            y: 22,
-            rotateX: 6,
-            opacity: 0,
-            transformOrigin: 'top center',
-            transformPerspective: 1050,
-            duration: 0.58,
-            ease: 'power3.out',
-            clearProps: 'transform',
-            scrollTrigger: {
-              trigger: el,
-              start: 'top 89%',
-              once: true,
-            },
-          });
-        });
-      });
-
       // Refresh ScrollTrigger measurements once Google Fonts settle
       let cancelled = false;
       if (document.fonts && document.fonts.ready) {
@@ -245,7 +223,10 @@ export const App: React.FC = () => {
           onResumeDownload={handleResumeDownload}
         />
         <DomainTicker />
-        <AccountGrowthSection onStageTransitionBurst={() => handleCustomBurst(0.42)} />
+        <AccountGrowthSection
+          onStageTransitionBurst={() => handleCustomBurst(0.42)}
+          onOpenRoleModal={handleOpenRoleModal}
+        />
         <ExperienceSection onOpenRoleModal={handleOpenRoleModal} />
         <SkillsSection />
         <CredentialsSection />

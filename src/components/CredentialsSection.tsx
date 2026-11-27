@@ -14,6 +14,57 @@ export const CredentialsSection: React.FC = () => {
   const showEdu = view === 'all' || view === 'education';
   const showLead = view === 'all' || view === 'leadership';
 
+  // Staggered ScrollTrigger viewport reveals (once: true, StrictMode-safe)
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        gsap.from('.cred-header-reveal', {
+          y: 26,
+          opacity: 0,
+          duration: 0.72,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: '.cred-header-reveal',
+            start: 'top 86%',
+            once: true,
+          },
+        });
+
+        gsap.from('.cred-edu-card', {
+          y: 28,
+          opacity: 0,
+          duration: 0.72,
+          stagger: 0.1,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: '#credentials-education-block',
+            start: 'top 86%',
+            once: true,
+          },
+        });
+
+        gsap.from('.cred-lead-card', {
+          y: 28,
+          opacity: 0,
+          duration: 0.72,
+          stagger: 0.1,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: '#credentials-leadership-block',
+            start: 'top 86%',
+            once: true,
+          },
+        });
+      });
+    },
+    { scope: sectionRef }
+  );
+
+  // Segmented switcher transition
   useGSAP(
     () => {
       if (isFirstRender.current) {
@@ -46,7 +97,7 @@ export const CredentialsSection: React.FC = () => {
       className="relative py-20 sm:py-28 lg:py-36"
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-        <div className="reveal-3d flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 lg:mb-14">
+        <div className="cred-header-reveal flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 lg:mb-14">
           <div>
             <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-champagne mb-3.5">
               <span>05 / Institutional Credentials</span>
@@ -60,7 +111,7 @@ export const CredentialsSection: React.FC = () => {
 
           {/* Clean Segmented Switcher */}
           <div
-            className="inline-flex flex-wrap rounded-2xl bg-obsidian/90 border border-white/15 p-1.5 gap-1"
+            className="inline-flex flex-wrap rounded-2xl bg-obsidian/90 border border-white/[0.1] p-1.5 gap-1"
             role="group"
             aria-label="Filter Credentials View"
           >
@@ -96,7 +147,7 @@ export const CredentialsSection: React.FC = () => {
           <div ref={eduBlockRef} id="credentials-education-block" className="space-y-6 mb-12">
             {/* Flagship University of Dhaka Tier */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <article className="reveal-3d obsidian-card spotlight-surface spotlight-gold rounded-3xl p-6 sm:p-8 border-champagne/30">
+              <article className="cred-edu-card obsidian-card spotlight-surface spotlight-gold rounded-3xl p-6 sm:p-8">
                 <div className="flex flex-wrap items-start justify-between gap-4 mb-5">
                   <div className="inline-flex items-center gap-3">
                     <div className="w-11 h-11 rounded-2xl bg-champagne/15 border border-champagne/45 text-champagne flex items-center justify-center shrink-0">
@@ -122,13 +173,13 @@ export const CredentialsSection: React.FC = () => {
                 <p className="text-sm sm:text-base text-slate-200 font-medium mb-4">
                   Information Science and Library Management
                 </p>
-                <p className="text-sm text-slate-400 leading-relaxed pt-4 border-t border-white/10">
+                <p className="text-sm text-slate-400 leading-relaxed pt-4 border-t border-white/[0.08]">
                   Graduate specialization in structured information governance, organizational
                   knowledge systems, and analytical documentation.
                 </p>
               </article>
 
-              <article className="reveal-3d obsidian-card spotlight-surface spotlight-gold rounded-3xl p-6 sm:p-8 border-champagne/20">
+              <article className="cred-edu-card obsidian-card spotlight-surface rounded-3xl p-6 sm:p-8">
                 <div className="flex flex-wrap items-start justify-between gap-4 mb-5">
                   <div className="inline-flex items-center gap-3">
                     <div className="w-11 h-11 rounded-2xl bg-cobalt/20 border border-cyanlux/35 text-cyanlux flex items-center justify-center shrink-0">
@@ -143,7 +194,7 @@ export const CredentialsSection: React.FC = () => {
                       </span>
                     </div>
                   </div>
-                  <span className="font-mono text-xs font-semibold text-slate-100 bg-white/[0.06] border border-white/20 px-3 py-1.5 rounded-xl shrink-0">
+                  <span className="font-mono text-xs font-semibold text-slate-100 bg-white/[0.06] border border-white/15 px-3 py-1.5 rounded-xl shrink-0">
                     CGPA: 2.83 / 4.00
                   </span>
                 </div>
@@ -154,7 +205,7 @@ export const CredentialsSection: React.FC = () => {
                 <p className="text-sm sm:text-base text-slate-200 font-medium mb-4">
                   Information Science and Library Management
                 </p>
-                <p className="text-sm text-slate-400 leading-relaxed pt-4 border-t border-white/10">
+                <p className="text-sm text-slate-400 leading-relaxed pt-4 border-t border-white/[0.08]">
                   Comprehensive academic grounding in information architecture, digital cataloguing,
                   records management, and research methodology.
                 </p>
@@ -163,7 +214,7 @@ export const CredentialsSection: React.FC = () => {
 
             {/* Foundational Academic Honors */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <article className="reveal-3d obsidian-card spotlight-surface rounded-2xl p-6 flex flex-col justify-between">
+              <article className="cred-edu-card obsidian-card spotlight-surface rounded-2xl p-6 flex flex-col justify-between">
                 <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
                   <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-slate-400">
                     Higher Secondary &middot; 2016
@@ -178,7 +229,7 @@ export const CredentialsSection: React.FC = () => {
                 <p className="text-sm text-slate-300">Amrita Lal Day College, Barisal</p>
               </article>
 
-              <article className="reveal-3d obsidian-card spotlight-surface spotlight-gold rounded-2xl p-6 border-champagne/45 flex flex-col justify-between">
+              <article className="cred-edu-card obsidian-card spotlight-surface spotlight-gold rounded-2xl p-6 flex flex-col justify-between">
                 <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
                   <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-champagne font-semibold">
                     <Award className="w-3.5 h-3.5" aria-hidden="true" />
@@ -212,7 +263,7 @@ export const CredentialsSection: React.FC = () => {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <article className="reveal-3d obsidian-card spotlight-surface spotlight-gold rounded-2xl p-6 flex flex-col justify-between">
+              <article className="cred-lead-card obsidian-card spotlight-surface spotlight-gold rounded-2xl p-6 flex flex-col justify-between">
                 <div>
                   <div className="w-10 h-10 rounded-xl bg-champagne/15 border border-champagne/35 text-champagne flex items-center justify-center mb-4">
                     <ShieldCheck className="w-5 h-5" aria-hidden="true" />
@@ -228,12 +279,12 @@ export const CredentialsSection: React.FC = () => {
                     <em>Sugandha</em>)
                   </p>
                 </div>
-                <p className="text-xs text-slate-400 pt-4 mt-4 border-t border-white/10">
+                <p className="text-xs text-slate-400 pt-4 mt-4 border-t border-white/[0.08]">
                   Led member coordination, community programs, and institutional representation.
                 </p>
               </article>
 
-              <article className="reveal-3d obsidian-card spotlight-surface rounded-2xl p-6 flex flex-col justify-between">
+              <article className="cred-lead-card obsidian-card spotlight-surface rounded-2xl p-6 flex flex-col justify-between">
                 <div>
                   <div className="w-10 h-10 rounded-xl bg-cyanlux/15 border border-cyanlux/35 text-cyanlux flex items-center justify-center mb-4">
                     <Landmark className="w-5 h-5" aria-hidden="true" />
@@ -248,13 +299,13 @@ export const CredentialsSection: React.FC = () => {
                     &ldquo;Information Parliament&rdquo; hall community, University of Dhaka
                   </p>
                 </div>
-                <p className="text-xs text-slate-400 pt-4 mt-4 border-t border-white/10">
+                <p className="text-xs text-slate-400 pt-4 mt-4 border-t border-white/[0.08]">
                   Presided over student dialogue forums, structured community governance, and
                   collaborative initiatives.
                 </p>
               </article>
 
-              <article className="reveal-3d obsidian-card spotlight-surface rounded-2xl p-6 flex flex-col justify-between">
+              <article className="cred-lead-card obsidian-card spotlight-surface spotlight-cobalt rounded-2xl p-6 flex flex-col justify-between">
                 <div>
                   <div className="w-10 h-10 rounded-xl bg-cobalt/20 border border-cobalt/45 text-blue-300 flex items-center justify-center mb-4">
                     <Mic className="w-5 h-5" aria-hidden="true" />
@@ -269,7 +320,7 @@ export const CredentialsSection: React.FC = () => {
                     Sheikh Mujibur Rahman Hall Debating Club, University of Dhaka
                   </p>
                 </div>
-                <p className="text-xs text-slate-400 pt-4 mt-4 border-t border-white/10">
+                <p className="text-xs text-slate-400 pt-4 mt-4 border-t border-white/[0.08]">
                   Sharpened persuasive argumentation, executive presence, and structured
                   negotiation.
                 </p>

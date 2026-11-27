@@ -2,9 +2,11 @@ import React, { useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { GROWTH_STAGES } from '../data/portfolioData';
 import { gsap, useGSAP } from '../lib/gsap';
+import { ShowcaseGrid } from './ShowcaseGrid';
 
 interface AccountGrowthSectionProps {
   onStageTransitionBurst: () => void;
+  onOpenRoleModal: (key: 'beup' | 'bansdoc', triggerEl: HTMLElement | null) => void;
 }
 
 const PILLAR_ACCENTS = [
@@ -15,13 +17,73 @@ const PILLAR_ACCENTS = [
 
 export const AccountGrowthSection: React.FC<AccountGrowthSectionProps> = ({
   onStageTransitionBurst,
+  onOpenRoleModal,
 }) => {
   const sectionRef = useRef<HTMLElement | null>(null);
   const cardBodyRef = useRef<HTMLDivElement | null>(null);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const [activeIdx, setActiveIdx] = useState(0);
 
-  const { contextSafe } = useGSAP({ scope: sectionRef });
+  const { contextSafe } = useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        gsap.from('.growth-header-reveal', {
+          y: 26,
+          opacity: 0,
+          duration: 0.72,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: '.growth-header-reveal',
+            start: 'top 86%',
+            once: true,
+          },
+        });
+
+        gsap.from('.growth-deck-reveal', {
+          y: 28,
+          opacity: 0,
+          duration: 0.76,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: '.growth-deck-reveal',
+            start: 'top 86%',
+            once: true,
+          },
+        });
+
+        gsap.from('.growth-showcase-header', {
+          y: 22,
+          opacity: 0,
+          duration: 0.68,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: '.growth-showcase-header',
+            start: 'top 88%',
+            once: true,
+          },
+        });
+
+        gsap.from('.growth-showcase-card', {
+          y: 30,
+          opacity: 0,
+          duration: 0.74,
+          stagger: 0.12,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: '.growth-showcase-grid',
+            start: 'top 86%',
+            once: true,
+          },
+        });
+      });
+    },
+    { scope: sectionRef }
+  );
 
   const switchStage = contextSafe((nextIdx: number) => {
     if (nextIdx === activeIdx) return;
@@ -88,7 +150,7 @@ export const AccountGrowthSection: React.FC<AccountGrowthSectionProps> = ({
       className="relative py-20 sm:py-28 lg:py-36"
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-        <div className="reveal-3d flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 lg:mb-14">
+        <div className="growth-header-reveal flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 lg:mb-14">
           <div>
             <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-cyanlux mb-3.5">
               <span>02 / Commercial Lifecycle</span>
@@ -105,7 +167,7 @@ export const AccountGrowthSection: React.FC<AccountGrowthSectionProps> = ({
           </p>
         </div>
 
-        <div className="reveal-3d obsidian-card spotlight-surface rounded-3xl p-6 sm:p-8 lg:p-11">
+        <div className="growth-deck-reveal obsidian-card spotlight-surface rounded-3xl p-6 sm:p-8 lg:p-11">
           {/* Clickable 4-Stage Holographic Stepper Tabs */}
           <div
             role="tablist"
@@ -131,7 +193,7 @@ export const AccountGrowthSection: React.FC<AccountGrowthSectionProps> = ({
                   className={`growth-tab text-left rounded-2xl p-3.5 sm:p-4 border transition-all ${
                     active
                       ? 'bg-cobalt/20 border-cyanlux/55 text-white shadow-cyan-soft'
-                      : 'bg-white/[0.03] border-white/10 text-slate-300 hover:border-white/25 hover:text-white'
+                      : 'bg-white/[0.03] border-white/[0.08] text-slate-300 hover:border-white/20 hover:text-white'
                   }`}
                 >
                   <span
@@ -150,7 +212,10 @@ export const AccountGrowthSection: React.FC<AccountGrowthSectionProps> = ({
           </div>
 
           {/* Animated Progress Track */}
-          <div className="w-full h-1 rounded-full bg-slate-800/90 overflow-hidden mb-8" aria-hidden="true">
+          <div
+            className="w-full h-1 rounded-full bg-slate-800/90 overflow-hidden mb-8"
+            aria-hidden="true"
+          >
             <div
               id="growth-progress-line"
               className="h-full rounded-full bg-gradient-to-r from-cyanlux via-cobalt to-champagne transition-all duration-500"
@@ -168,7 +233,7 @@ export const AccountGrowthSection: React.FC<AccountGrowthSectionProps> = ({
             <div
               ref={cardBodyRef}
               id="growth-card-body"
-              className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center rounded-2xl bg-obsidian-deep/90 border border-white/10 p-6 sm:p-9"
+              className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center rounded-2xl bg-obsidian-deep/90 border border-white/[0.08] p-6 sm:p-9"
             >
               <div className="lg:col-span-7">
                 <div className="flex items-center justify-between gap-4 mb-5">
@@ -252,7 +317,7 @@ export const AccountGrowthSection: React.FC<AccountGrowthSectionProps> = ({
                   {stage.pillars.map((pillar, pIdx) => (
                     <div
                       key={pillar}
-                      className="flex items-start gap-3 rounded-xl bg-white/[0.03] border border-white/10 p-3.5"
+                      className="flex items-start gap-3 rounded-xl bg-white/[0.03] border border-white/[0.08] p-3.5"
                     >
                       <span
                         className={`w-6 h-6 rounded-lg border flex items-center justify-center font-mono text-[11px] shrink-0 mt-0.5 ${PILLAR_ACCENTS[pIdx]}`}
@@ -267,6 +332,9 @@ export const AccountGrowthSection: React.FC<AccountGrowthSectionProps> = ({
             </div>
           </div>
         </div>
+
+        {/* Sleek 1px-Bordered Executive Showcase Cards with Spotlight Glow & Smooth Image Scale */}
+        <ShowcaseGrid onOpenRoleModal={onOpenRoleModal} />
       </div>
     </section>
   );

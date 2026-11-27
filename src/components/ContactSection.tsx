@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import {
   ArrowUp,
   ArrowUpRight,
@@ -14,6 +14,7 @@ import {
   Send,
 } from 'lucide-react';
 import { LINKS } from '../data/portfolioData';
+import { gsap, useGSAP } from '../lib/gsap';
 import { useSmoothScroll } from '../context/SmoothScrollContext';
 import { MagneticButton } from './MagneticButton';
 
@@ -60,6 +61,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
   onBurst,
   onResumeDownload,
 }) => {
+  const sectionRef = useRef<HTMLElement | null>(null);
   const { scrollToHash } = useSmoothScroll();
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [selectedTopic, setSelectedTopic] = useState<string>(TOPICS[0]);
@@ -68,6 +70,41 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
   const [message, setMessage] = useState('');
   const [errors, setErrors] = useState<{ name?: string; email?: string; message?: string }>({});
   const [readyMailto, setReadyMailto] = useState<string | null>(null);
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        gsap.from('.contact-header-reveal', {
+          y: 26,
+          opacity: 0,
+          duration: 0.72,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: '.contact-header-reveal',
+            start: 'top 86%',
+            once: true,
+          },
+        });
+
+        gsap.from('.contact-card-reveal', {
+          y: 28,
+          opacity: 0,
+          duration: 0.74,
+          stagger: 0.12,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: '.contact-cards-grid',
+            start: 'top 86%',
+            once: true,
+          },
+        });
+      });
+    },
+    { scope: sectionRef }
+  );
 
   const handleCopy = (key: string, value: string, label: string) => {
     copyToClipboardSafe(value);
@@ -158,12 +195,13 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
 
   return (
     <section
+      ref={sectionRef}
       id="contact"
       data-section-index="5"
       className="relative py-20 sm:py-28 lg:py-36 pb-28 lg:pb-24"
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-        <div className="reveal-3d mb-12 lg:mb-14">
+        <div className="contact-header-reveal mb-12 lg:mb-14">
           <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-cyanlux mb-3.5">
             <span>06 / Direct Connect Hub</span>
             <span className="text-slate-500">&middot;</span>
@@ -175,9 +213,9 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
+        <div className="contact-cards-grid grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
           {/* Left 5 Cols: Direct Executive Contact Cards */}
-          <div className="reveal-3d lg:col-span-5 obsidian-card spotlight-surface rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+          <div className="contact-card-reveal lg:col-span-5 obsidian-card spotlight-surface rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
             <div>
               <h3 className="font-serif card-heading text-2xl font-semibold text-slate-50 mb-2">
                 Direct Channels
@@ -377,7 +415,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
           </div>
 
           {/* Right 7 Cols: Interactive Quick Inquiry Composer */}
-          <div className="reveal-3d lg:col-span-7 obsidian-card spotlight-surface rounded-3xl p-6 sm:p-8 lg:p-10">
+          <div className="contact-card-reveal lg:col-span-7 obsidian-card spotlight-surface rounded-3xl p-6 sm:p-8 lg:p-10">
             <div className="flex items-center justify-between pb-5 mb-6 border-b border-white/10">
               <div>
                 <h3 className="font-serif card-heading text-2xl font-semibold text-slate-50">

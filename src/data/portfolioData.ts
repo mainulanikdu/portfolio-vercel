@@ -35,6 +35,37 @@ export interface VerifiedSkill {
   detail: string;
 }
 
+export interface ExecutiveShowcase {
+  id: string;
+  eyebrow: string;
+  title: string;
+  organization: string;
+  summary: string;
+  imageSrc: string;
+  imageAlt: string;
+  tone: 'gold' | 'cyan' | 'cobalt';
+  tags: string[];
+  roleModalKey?: 'beup' | 'bansdoc';
+  ctaLabel: string;
+}
+
+export interface TechStackItem {
+  name: string;
+  category: string;
+  icon:
+    | 'database'
+    | 'file-spreadsheet'
+    | 'presentation'
+    | 'file-text'
+    | 'book-marked'
+    | 'folder-archive'
+    | 'target'
+    | 'bar-chart-3'
+    | 'workflow'
+    | 'handshake';
+  accent: 'gold' | 'cyan' | 'cobalt';
+}
+
 // Preserved verbatim contact, social, and resume download links
 export const LINKS = {
   resumeHref: '/Mainul_Islam_Anik_Resume.pdf',
@@ -210,3 +241,61 @@ export const VERIFIED_SKILLS: VerifiedSkill[] = [
       'Builds crisp client proposals, structured Excel sales trackers, and compelling executive presentations.',
   },
 ];
+
+export const EXECUTIVE_SHOWCASES: ExecutiveShowcase[] = [
+  {
+    id: 'key-account-growth',
+    eyebrow: '01 · Strategic Stewardship',
+    title: 'Key Account Portfolio Growth',
+    organization: 'Be-Up Tech Agency (Betopia Group)',
+    summary:
+      'Serving as primary commercial steward for strategic IT & technology accounts—protecting satisfaction, coordinating delivery, and expanding enduring client partnerships.',
+    imageSrc: '/showcase/key-account-growth.jpg',
+    imageAlt: 'Sculpted dark glass ascending architectural pillars with warm champagne gold rim lighting',
+    tone: 'gold',
+    tags: ['Key Accounts', 'Client Retention', 'IT Services'],
+    roleModalKey: 'beup',
+    ctaLabel: 'Inspect Role Scope',
+  },
+  {
+    id: 'b2b-pipeline-engine',
+    eyebrow: '02 · Commercial Conversion',
+    title: 'B2B Pipeline & Negotiation Architecture',
+    organization: 'Business Development & Sales Operations',
+    summary:
+      'Structured lead qualification, consultative proposal alignment, and disciplined CRM pipeline tracking converting agency opportunities into long-term technology retainers.',
+    imageSrc: '/showcase/b2b-pipeline-engine.jpg',
+    imageAlt: 'Minimalist dark metallic rings and sapphire glass streams converging on a champagne gold focal sphere',
+    tone: 'cyan',
+    tags: ['Lead Generation', 'Consultative Sales', 'CRM Pipeline'],
+    ctaLabel: 'Start a Conversation',
+  },
+  {
+    id: 'institutional-systems',
+    eyebrow: '03 · Information Governance',
+    title: 'Institutional Records & Knowledge Systems',
+    organization: 'BANSDOC & Dhaka University Library',
+    summary:
+      'Archival discipline, MARC/OPAC cataloguing, and digitalization practices applied directly to audit-ready client briefs, commercial documentation, and structured reporting.',
+    imageSrc: '/showcase/institutional-systems.jpg',
+    imageAlt: 'Rhythmic frosted obsidian glass archive layers illuminated by subtle champagne gold linear light',
+    tone: 'cobalt',
+    tags: ['MARC / OPAC', 'Digitalization', 'Records Governance'],
+    roleModalKey: 'bansdoc',
+    ctaLabel: 'Inspect Foundation',
+  },
+];
+
+export const CORE_TECH_STACK: TechStackItem[] = [
+  { name: 'CRM & Pipeline Systems', category: 'Deal Tracking', icon: 'database', accent: 'cyan' },
+  { name: 'Microsoft Excel', category: 'Sales Reporting', icon: 'file-spreadsheet', accent: 'gold' },
+  { name: 'Microsoft PowerPoint', category: 'Pitch Decks', icon: 'presentation', accent: 'cobalt' },
+  { name: 'Microsoft Word', category: 'Executive Proposals', icon: 'file-text', accent: 'cyan' },
+  { name: 'MARC / OPAC Systems', category: 'Cataloguing', icon: 'book-marked', accent: 'gold' },
+  { name: 'Digital Archiving', category: 'Records Governance', icon: 'folder-archive', accent: 'cobalt' },
+  { name: 'B2B Lead Intelligence', category: 'Prospecting', icon: 'target', accent: 'cyan' },
+  { name: 'Pipeline Analytics', category: 'Forecasting', icon: 'bar-chart-3', accent: 'gold' },
+  { name: 'Cross-Functional Workflows', category: 'Delivery Ops', icon: 'workflow', accent: 'cobalt' },
+  { name: 'Key Account Frameworks', category: 'Client Retention', icon: 'handshake', accent: 'cyan' },
+];
+
