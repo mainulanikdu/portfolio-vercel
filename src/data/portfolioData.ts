@@ -45,7 +45,7 @@ export interface ExecutiveShowcase {
   imageAlt: string;
   tone: 'gold' | 'cyan' | 'cobalt';
   tags: string[];
-  roleModalKey?: 'beup' | 'bansdoc';
+  targetHref: string;
   ctaLabel: string;
 }
 
@@ -72,7 +72,7 @@ export const LINKS = {
   resumeDownload: 'Mainul_Islam_Anik_Resume.pdf',
   email: 'mainul.anik.du@gmail.com',
   emailHref: 'mailto:mainul.anik.du@gmail.com',
-  phoneDisplay: '+8801865-633433',
+  phoneDisplay: '+880 1865-633433',
   phoneCompact: '+8801865633433',
   phoneHref: 'tel:+8801865633433',
   whatsappDisplay: '+880 1865-633433',
@@ -254,8 +254,8 @@ export const EXECUTIVE_SHOWCASES: ExecutiveShowcase[] = [
     imageAlt: 'Sculpted dark glass ascending architectural pillars with warm champagne gold rim lighting',
     tone: 'gold',
     tags: ['Key Accounts', 'Client Retention', 'IT Services'],
-    roleModalKey: 'beup',
-    ctaLabel: 'Inspect Role Scope',
+    targetHref: '#experience',
+    ctaLabel: 'View Role Trajectory',
   },
   {
     id: 'b2b-pipeline-engine',
@@ -268,6 +268,7 @@ export const EXECUTIVE_SHOWCASES: ExecutiveShowcase[] = [
     imageAlt: 'Minimalist dark metallic rings and sapphire glass streams converging on a champagne gold focal sphere',
     tone: 'cyan',
     tags: ['Lead Generation', 'Consultative Sales', 'CRM Pipeline'],
+    targetHref: '#contact',
     ctaLabel: 'Start a Conversation',
   },
   {
@@ -281,8 +282,8 @@ export const EXECUTIVE_SHOWCASES: ExecutiveShowcase[] = [
     imageAlt: 'Rhythmic frosted obsidian glass archive layers illuminated by subtle champagne gold linear light',
     tone: 'cobalt',
     tags: ['MARC / OPAC', 'Digitalization', 'Records Governance'],
-    roleModalKey: 'bansdoc',
-    ctaLabel: 'Inspect Foundation',
+    targetHref: '#experience',
+    ctaLabel: 'View Foundation',
   },
 ];
 

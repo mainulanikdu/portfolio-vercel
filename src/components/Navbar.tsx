@@ -1,45 +1,37 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
-import {
-  ArrowUpRight,
-  Briefcase,
-  Cpu,
-  Home,
-  Layers,
-  Pause,
-  Play,
-  Send,
-  Sparkles,
-} from 'lucide-react';
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { ArrowUpRight, Briefcase, Cpu, Home, Layers, Send } from 'lucide-react';
 import { FIXED_PROFILE_PHOTO_DATA_URI } from '../constants/profilePhoto';
 import { FORMATIONS, LINKS } from '../data/portfolioData';
 import { useSmoothScroll } from '../context/SmoothScrollContext';
 
 interface NavbarProps {
   activeFormationIndex: number;
-  isPaused: boolean;
-  onTogglePause: () => void;
-  onBurst: () => void;
+  onNavigateSection: (sectionIndex: number) => void;
 }
 
 const DESKTOP_LINKS = [
-  { id: 'hero', label: 'Overview', href: '#hero' },
-  { id: 'lifecycle', label: 'Growth', href: '#lifecycle' },
-  { id: 'experience', label: 'Experience', href: '#experience' },
-  { id: 'skills', label: 'Skills', href: '#skills' },
-  { id: 'credentials', label: 'Credentials', href: '#credentials' },
-  { id: 'contact', label: 'Contact', href: '#contact' },
+  { id: 'hero', index: 0, label: 'Overview', href: '#hero' },
+  { id: 'lifecycle', index: 1, label: 'Growth', href: '#lifecycle' },
+  { id: 'experience', index: 2, label: 'Experience', href: '#experience' },
+  { id: 'skills', index: 3, label: 'Skills', href: '#skills' },
+  { id: 'credentials', index: 4, label: 'Credentials', href: '#credentials' },
+  { id: 'contact', index: 5, label: 'Contact', href: '#contact' },
 ] as const;
 
-export const Navbar: React.FC<NavbarProps> = ({
-  activeFormationIndex,
-  isPaused,
-  onTogglePause,
-  onBurst,
-}) => {
+const MOBILE_TABS = [
+  { id: 'hero', index: 0, href: '#hero', label: 'Home', Icon: Home },
+  { id: 'lifecycle', index: 1, href: '#lifecycle', label: 'Growth', Icon: Layers },
+  { id: 'experience', index: 2, href: '#experience', label: 'Work', Icon: Briefcase },
+  { id: 'skills', index: 3, href: '#skills', label: 'Profile', Icon: Cpu },
+  { id: 'contact', index: 5, href: '#contact', label: 'Connect', Icon: Send },
+] as const;
+
+export const Navbar: React.FC<NavbarProps> = ({ activeFormationIndex, onNavigateSection }) => {
   const { scrollToHash } = useSmoothScroll();
   const [isScrolled, setIsScrolled] = useState(false);
   const [desktopAvatarErr, setDesktopAvatarErr] = useState(false);
   const [mobileAvatarErr, setMobileAvatarErr] = useState(false);
+  const [pillReady, setPillReady] = useState(false);
   const [pillStyle, setPillStyle] = useState<{ width: number; x: number; opacity: number }>({
     width: 0,
     x: 0,
@@ -47,14 +39,14 @@ export const Navbar: React.FC<NavbarProps> = ({
   });
 
   const navLinkRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
+  const navLinksContainerRef = useRef<HTMLElement | null>(null);
 
   const activeMeta = FORMATIONS[activeFormationIndex] ?? FORMATIONS[0];
   const activeMobileId = activeMeta.id === 'credentials' ? 'skills' : activeMeta.id;
 
   const updatePillPosition = useCallback(() => {
     const activeLink = navLinkRefs.current[activeMeta.id];
-    if (!activeLink) {
-      setPillStyle((prev) => ({ ...prev, opacity: 0 }));
+    if (!activeLink || activeLink.offsetWidth === 0) {
       return;
     }
     setPillStyle({
@@ -64,8 +56,10 @@ export const Navbar: React.FC<NavbarProps> = ({
     });
   }, [activeMeta.id]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     updatePillPosition();
+    const raf = requestAnimationFrame(() => setPillReady(true));
+    return () => cancelAnimationFrame(raf);
   }, [updatePillPosition]);
 
   useEffect(() => {
@@ -79,15 +73,26 @@ export const Navbar: React.FC<NavbarProps> = ({
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(updatePillPosition);
     }
+    let ro: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== 'undefined' && navLinksContainerRef.current) {
+      ro = new ResizeObserver(updatePillPosition);
+      ro.observe(navLinksContainerRef.current);
+    }
     return () => {
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('resize', updatePillPosition);
       window.removeEventListener('load', updatePillPosition);
+      ro?.disconnect();
     };
   }, [updatePillPosition]);
 
-  const handleAnchorClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+  const handleAnchorClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    href: string,
+    sectionIndex: number
+  ) => {
     e.preventDefault();
+    onNavigateSection(sectionIndex);
     scrollToHash(href);
   };
 
@@ -103,7 +108,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         {/* Left Zone: 36x36px Gold-Ring Fixed Portrait Avatar + MAINUL ISLAM ANIK + Emerald Dot */}
         <a
           href="#hero"
-          onClick={(e) => handleAnchorClick(e, '#hero')}
+          onClick={(e) => handleAnchorClick(e, '#hero', 0)}
           className="flex items-center gap-3 shrink-0 group"
           aria-label="Mainul Islam Anik — Overview"
         >
@@ -138,6 +143,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
         {/* Center Zone: 6 Single-Row Links + Smooth Sliding Active Pill */}
         <nav
+          ref={navLinksContainerRef}
           id="desktop-nav-links"
           aria-label="Primary Desktop Navigation"
           className="relative flex items-center gap-0.5 px-1 py-1 rounded-full bg-white/[0.03] border border-white/[0.07]"
@@ -149,6 +155,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               width: `${pillStyle.width}px`,
               transform: `translateX(${pillStyle.x}px)`,
               opacity: pillStyle.opacity,
+              transition: pillReady ? undefined : 'none',
             }}
             aria-hidden="true"
           />
@@ -163,7 +170,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 href={item.href}
                 data-nav={item.id}
                 aria-current={isCurrent ? 'true' : undefined}
-                onClick={(e) => handleAnchorClick(e, item.href)}
+                onClick={(e) => handleAnchorClick(e, item.href, item.index)}
                 className="desktop-nav-link relative z-10 px-3 py-1.5 text-[13px] font-medium text-slate-300 hover:text-white transition-colors rounded-full"
               >
                 {item.label}
@@ -172,36 +179,8 @@ export const Navbar: React.FC<NavbarProps> = ({
           })}
         </nav>
 
-        {/* Right Zone: Pause 3D, Burst Icon-Pill + Champagne Gold Connect CTA (LinkedIn) */}
-        <div className="flex items-center gap-2 shrink-0">
-          <button
-            id="desktop-pause-btn"
-            type="button"
-            aria-pressed={isPaused}
-            onClick={onTogglePause}
-            className="toggle-3d-btn inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/[0.04] hover:bg-white/[0.1] border border-white/15 text-slate-300 hover:text-white transition-all active:scale-95"
-            aria-label="Pause or resume 3D background animation"
-            title={isPaused ? 'Resume 3D Animation' : 'Pause 3D Animation'}
-          >
-            {isPaused ? (
-              <Play className="w-3.5 h-3.5" aria-hidden="true" />
-            ) : (
-              <Pause className="w-3.5 h-3.5" aria-hidden="true" />
-            )}
-          </button>
-
-          <button
-            id="desktop-burst-btn"
-            type="button"
-            onClick={onBurst}
-            className="inline-flex items-center gap-1.5 h-10 px-3.5 rounded-full bg-white/[0.05] hover:bg-cyanlux/15 border border-white/15 hover:border-cyanlux/50 text-cyanlux text-xs font-mono uppercase tracking-wider transition-all active:scale-95"
-            aria-label="Trigger 3D particle explosion"
-            title="Burst 3D Sculpture"
-          >
-            <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Burst</span>
-          </button>
-
+        {/* Right Zone: Clean Primary Champagne Gold Connect CTA (LinkedIn) */}
+        <div className="flex items-center shrink-0">
           <a
             href={LINKS.linkedinHref}
             target="_blank"
@@ -216,10 +195,10 @@ export const Navbar: React.FC<NavbarProps> = ({
       </header>
 
       {/* MOBILE & TABLET FIXED 60px FROSTED TOP APP BAR (< 1024px) */}
-      <header className="lg:hidden fixed top-0 left-0 right-0 z-[60] h-[60px] bg-[#06080E]/90 backdrop-blur-xl border-b border-white/[0.09] px-3.5 sm:px-6 flex items-center justify-between gap-2">
+      <header className="lg:hidden fixed top-0 left-0 right-0 z-[60] h-[60px] bg-[#06080E]/90 backdrop-blur-xl border-b border-white/[0.09] px-4 sm:px-6 flex items-center justify-between gap-3">
         <a
           href="#hero"
-          onClick={(e) => handleAnchorClick(e, '#hero')}
+          onClick={(e) => handleAnchorClick(e, '#hero', 0)}
           className="flex items-center gap-2.5 min-w-0"
         >
           <div className="relative w-[34px] h-[34px] rounded-full overflow-hidden ring-[1.5px] ring-champagne/80 bg-obsidian-deep shrink-0 flex items-center justify-center">
@@ -238,83 +217,26 @@ export const Navbar: React.FC<NavbarProps> = ({
             )}
           </div>
           <div className="min-w-0">
-            <span className="block text-[13px] font-bold tracking-[0.06em] uppercase text-slate-50 truncate leading-tight">
-              MAINUL ANIK
+            <span className="block text-[13px] font-bold tracking-[0.08em] uppercase text-slate-50 truncate leading-tight">
+              MAINUL ISLAM ANIK
             </span>
-            <span
-              id="mobile-formation-telemetry"
-              className="block font-mono text-[9.5px] uppercase tracking-[0.12em] text-cyanlux truncate leading-tight mt-0.5"
-            >
-              {activeMeta.code} &middot; {activeMeta.name}
+            <span className="hidden sm:block font-mono text-[10px] uppercase tracking-[0.14em] text-champagne/90 truncate leading-tight mt-0.5">
+              Key Account Manager
             </span>
           </div>
         </a>
 
-        <div className="flex items-center gap-1.5 shrink-0">
-          <button
-            id="mobile-pause-btn"
-            type="button"
-            aria-pressed={isPaused}
-            onClick={onTogglePause}
-            className="toggle-3d-btn w-9 h-9 rounded-xl bg-white/[0.05] active:scale-95 border border-white/15 text-slate-300 flex items-center justify-center transition-transform"
-            aria-label="Pause or resume 3D background"
-            title={isPaused ? 'Resume 3D' : 'Pause 3D'}
-          >
-            {isPaused ? (
-              <Play className="w-3.5 h-3.5" aria-hidden="true" />
-            ) : (
-              <Pause className="w-3.5 h-3.5" aria-hidden="true" />
-            )}
-          </button>
-          <button
-            id="mobile-burst-btn"
-            type="button"
-            onClick={onBurst}
-            className="w-10 h-10 rounded-xl bg-white/[0.06] active:scale-95 border border-cyanlux/35 text-cyanlux flex items-center justify-center transition-transform"
-            aria-label="Trigger 3D particle shockwave burst"
-            title="Burst 3D Sculpture"
-          >
-            <Sparkles className="w-4 h-4" aria-hidden="true" />
-          </button>
-          <a
-            href={LINKS.linkedinHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-gold inline-flex items-center justify-center gap-1 min-h-[38px] px-3.5 rounded-full text-xs tracking-tight"
-            title="Connect on LinkedIn"
-          >
-            <span>Connect</span>
-            <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-          </a>
-        </div>
+        <a
+          href={LINKS.linkedinHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn-gold inline-flex items-center justify-center gap-1 min-h-[38px] px-4 rounded-full text-xs tracking-tight shrink-0"
+          title="Connect on LinkedIn"
+        >
+          <span>Connect</span>
+          <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+        </a>
       </header>
-
-      {/* DESKTOP BOTTOM-RIGHT 3D FORMATION HUD PILL (>= 1536px so it never overlaps 1280-1440px content) */}
-      <aside
-        aria-label="Active 3D Formation HUD"
-        className="hidden 2xl:flex fixed bottom-5 right-5 z-40 items-center gap-2.5 obsidian-card rounded-full pl-3.5 pr-1.5 py-1.5"
-      >
-        <span
-          className="w-2 h-2 rounded-full bg-cyanlux shadow-[0_0_10px_rgba(6,182,212,0.9)]"
-          aria-hidden="true"
-        />
-        <span
-          id="desktop-hud-formation"
-          className="font-mono text-[11px] uppercase tracking-[0.13em] text-slate-200 whitespace-nowrap"
-        >
-          {activeMeta.code} &middot; {activeMeta.name}
-        </span>
-        <button
-          id="hud-burst-btn"
-          type="button"
-          onClick={onBurst}
-          className="inline-flex items-center gap-1 rounded-full bg-cyanlux/15 hover:bg-cyanlux/25 border border-cyanlux/40 px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider text-cyanlux transition-all active:scale-95"
-          aria-label="Trigger 3D shockwave burst"
-        >
-          <Sparkles className="w-3 h-3" aria-hidden="true" />
-          <span>Burst</span>
-        </button>
-      </aside>
 
       {/* MOBILE & TABLET FLOATING 5-TAB NATIVE BOTTOM DOCK (< 1024px) */}
       <nav
@@ -322,19 +244,13 @@ export const Navbar: React.FC<NavbarProps> = ({
         className="lg:hidden fixed bottom-0 left-0 right-0 z-[65] px-3 pt-2 mobile-dock-wrap bg-gradient-to-t from-[#06080E] via-[#06080E]/92 to-transparent pointer-events-none"
       >
         <div className="pointer-events-auto mx-auto max-w-md rounded-2xl bg-[#0A0F1C]/92 backdrop-blur-xl border border-white/15 shadow-nav-float px-1.5 py-1 grid grid-cols-5 gap-1">
-          {[
-            { id: 'hero', href: '#hero', label: 'Home', Icon: Home },
-            { id: 'lifecycle', href: '#lifecycle', label: 'Growth', Icon: Layers },
-            { id: 'experience', href: '#experience', label: 'Work', Icon: Briefcase },
-            { id: 'skills', href: '#skills', label: 'Profile', Icon: Cpu },
-            { id: 'contact', href: '#contact', label: 'Connect', Icon: Send },
-          ].map(({ id, href, label, Icon }) => (
+          {MOBILE_TABS.map(({ id, index, href, label, Icon }) => (
             <a
               key={id}
               href={href}
               data-mobile-nav={id}
               aria-current={activeMobileId === id ? 'true' : undefined}
-              onClick={(e) => handleAnchorClick(e, href)}
+              onClick={(e) => handleAnchorClick(e, href, index)}
               className="mobile-dock-tab flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-slate-400 transition-colors"
             >
               <span className="dock-icon-wrap w-9 h-7 rounded-lg border border-transparent flex items-center justify-center transition-all">

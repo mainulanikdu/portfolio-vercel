@@ -237,7 +237,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 <a
                   href={LINKS.phoneHref}
                   className="quick-action-chip inline-flex items-center gap-2 rounded-xl bg-obsidian/80 backdrop-blur-md border border-white/15 hover:border-champagne/60 hover:text-champagne px-3.5 py-2 text-xs font-semibold text-slate-200 min-h-[40px]"
-                  title="Call +8801865633433"
+                  title="Call +880 1865-633433"
                 >
                   <Phone className="w-3.5 h-3.5 text-champagne shrink-0" aria-hidden="true" />
                   <span>Call</span>
@@ -257,7 +257,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   target="_blank"
                   rel="noopener noreferrer"
                   className="quick-action-chip inline-flex items-center gap-2 rounded-xl bg-[#25D366]/12 backdrop-blur-md border border-[#25D366]/35 hover:bg-[#25D366]/22 hover:border-[#25D366]/70 text-emerald-300 px-3.5 py-2 text-xs font-semibold min-h-[40px]"
-                  title="Chat on WhatsApp (+8801865633433)"
+                  title="Chat on WhatsApp (+880 1865-633433)"
                 >
                   <svg
                     className="w-3.5 h-3.5 shrink-0"
@@ -360,13 +360,16 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   </div>
 
                   {/* Executive Trust Bar */}
-                  <div className="px-4 py-3 bg-[#070B14] border-t border-white/[0.08] flex items-center justify-between gap-2">
+                  <div className="px-3.5 sm:px-4 py-2.5 sm:py-3 bg-[#070B14] border-t border-white/[0.08] flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2 min-w-0">
                       <span
                         className="w-2 h-2 rounded-full bg-emeraldstat shadow-[0_0_8px_rgba(16,185,129,0.85)] shrink-0"
                         aria-hidden="true"
                       />
-                      <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-slate-200 truncate">
+                      <span className="sm:hidden font-mono text-[10px] uppercase tracking-[0.1em] text-slate-200 whitespace-nowrap">
+                        Available
+                      </span>
+                      <span className="hidden sm:inline font-mono text-[10px] uppercase tracking-[0.1em] text-slate-200 truncate">
                         Open for Partnerships
                       </span>
                     </div>

@@ -535,7 +535,7 @@ export const SculptureCanvas = forwardRef<SculptureHandle, SculptureCanvasProps>
       <canvas
         ref={canvasRef}
         id="bg-webgl"
-        className="fixed inset-0 w-full h-full z-0 pointer-events-none"
+        className="fixed inset-0 w-full h-full z-0 pointer-events-none opacity-75"
         aria-hidden="true"
       />
     );
@@ -543,3 +543,5 @@ export const SculptureCanvas = forwardRef<SculptureHandle, SculptureCanvasProps>
 );
 
 SculptureCanvas.displayName = 'SculptureCanvas';
+
+export default SculptureCanvas;

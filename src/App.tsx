@@ -1,6 +1,6 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { gsap, ScrollTrigger, useGSAP } from './lib/gsap';
-import { SculptureCanvas, SculptureHandle } from './components/SculptureCanvas';
+import type { SculptureHandle } from './components/SculptureCanvas';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { DomainTicker } from './components/DomainTicker';
@@ -9,19 +9,18 @@ import { ExperienceSection } from './components/ExperienceSection';
 import { SkillsSection } from './components/SkillsSection';
 import { CredentialsSection } from './components/CredentialsSection';
 import { ContactSection, ToastTone } from './components/ContactSection';
-import { RoleBottomSheet } from './components/RoleBottomSheet';
 import { ToastContainer, ToastItem } from './components/ToastContainer';
+
+const SculptureCanvas = lazy(() => import('./components/SculptureCanvas'));
 
 export const App: React.FC = () => {
   const appRef = useRef<HTMLDivElement | null>(null);
   const sculptureRef = useRef<SculptureHandle | null>(null);
   const cursorAuraRef = useRef<HTMLDivElement | null>(null);
-  const lastRoleTriggerRef = useRef<HTMLElement | null>(null);
   const toastIdRef = useRef(0);
+  const navLockUntilRef = useRef(0);
 
   const [activeFormationIndex, setActiveFormationIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
-  const [activeRoleKey, setActiveRoleKey] = useState<'beup' | 'bansdoc' | null>(null);
   const [toasts, setToasts] = useState<ToastItem[]>([]);
 
   const showToast = useCallback((message: string, tone: ToastTone = 'cyan') => {
@@ -36,19 +35,11 @@ export const App: React.FC = () => {
     }, 2500);
   }, []);
 
-  const handleTogglePause = useCallback(() => {
-    setIsPaused((prev) => {
-      const next = !prev;
-      sculptureRef.current?.setPaused(next);
-      showToast(next ? '3D Background Paused' : '3D Background Resumed', next ? 'gold' : 'cyan');
-      return next;
-    });
-  }, [showToast]);
-
-  const handleManualBurst = useCallback(() => {
-    sculptureRef.current?.triggerBurst(1.15);
-    showToast('3D Shockwave Burst Triggered', 'cyan');
-  }, [showToast]);
+  const handleNavigateSection = useCallback((sectionIndex: number) => {
+    navLockUntilRef.current = performance.now() + 900;
+    setActiveFormationIndex(sectionIndex);
+    sculptureRef.current?.setFormation(sectionIndex, true);
+  }, []);
 
   const handleCustomBurst = useCallback((power = 1.0, hexTint: number | null = null) => {
     sculptureRef.current?.triggerBurst(power, hexTint);
@@ -58,21 +49,6 @@ export const App: React.FC = () => {
     sculptureRef.current?.triggerBurst(1.3, 0xf5c26b);
     showToast('Downloading Mainul_Islam_Anik_Resume.pdf', 'gold');
   }, [showToast]);
-
-  const handleOpenRoleModal = useCallback(
-    (key: 'beup' | 'bansdoc', triggerEl: HTMLElement | null) => {
-      lastRoleTriggerRef.current = triggerEl;
-      setActiveRoleKey(key);
-    },
-    []
-  );
-
-  const handleCloseRoleModal = useCallback(() => {
-    setActiveRoleKey(null);
-    window.setTimeout(() => {
-      lastRoleTriggerRef.current?.focus();
-    }, 340);
-  }, []);
 
   // Global GSAP ScrollTrigger Choreography via @gsap/react useGSAP (100% StrictMode-safe)
   useGSAP(
@@ -89,18 +65,51 @@ export const App: React.FC = () => {
         },
       });
 
-      // 2. Scroll-Triggered 3D Formation Morph on Every Section
+      // 2. Scroll-Synced Active Section & 3D Formation Detection
       const sections = gsap.utils.toArray<HTMLElement>('section[data-section-index]');
+      const activateSection = (idx: number, burst: boolean) => {
+        if (performance.now() < navLockUntilRef.current) return;
+        setActiveFormationIndex(idx);
+        sculptureRef.current?.setFormation(idx, burst);
+      };
+
       sections.forEach((sec) => {
         const idx = parseInt(sec.getAttribute('data-section-index') || '0', 10);
         ScrollTrigger.create({
           trigger: sec,
-          start: 'top 52%',
-          end: 'bottom 48%',
-          onEnter: () => sculptureRef.current?.setFormation(idx, true),
-          onEnterBack: () => sculptureRef.current?.setFormation(idx, true),
+          start: 'top 44%',
+          end: 'bottom 44%',
+          onToggle: (self) => {
+            if (self.isActive) activateSection(idx, true);
+          },
         });
       });
+
+      // Fallback sync on fast programmatic jumps or reaching top/bottom edges
+      const syncClosestSection = () => {
+        if (performance.now() < navLockUntilRef.current) return;
+        const scrollY = window.scrollY;
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        if (scrollY <= 24) {
+          activateSection(0, false);
+          return;
+        }
+        if (maxScroll > 0 && scrollY >= maxScroll - 48) {
+          activateSection(sections.length - 1, false);
+          return;
+        }
+        const probeY = window.innerHeight * 0.38;
+        let matchedIdx = 0;
+        for (const sec of sections) {
+          const rect = sec.getBoundingClientRect();
+          if (rect.top <= probeY) {
+            matchedIdx = parseInt(sec.getAttribute('data-section-index') || '0', 10);
+          }
+        }
+        activateSection(matchedIdx, false);
+      };
+
+      window.addEventListener('scroll', syncClosestSection, { passive: true });
 
       // 3. Luminous Vertical Career Spine Draw
       const spineFill = document.getElementById('career-spine-fill');
@@ -128,6 +137,7 @@ export const App: React.FC = () => {
 
       return () => {
         cancelled = true;
+        window.removeEventListener('scroll', syncClosestSection);
       };
     },
     { scope: appRef }
@@ -185,10 +195,12 @@ export const App: React.FC = () => {
         Skip to main content
       </a>
 
-      {/* Persistent 60FPS Three.js WebGL 3D Micro-Sphere Sculpture Canvas & Ambient Depth */}
+      {/* Lazy-Loaded 60FPS Three.js WebGL 3D Micro-Sphere Sculpture Canvas & Ambient Depth */}
       <div className="aurora-orb-a" aria-hidden="true" />
       <div className="aurora-orb-b" aria-hidden="true" />
-      <SculptureCanvas ref={sculptureRef} onFormationChange={setActiveFormationIndex} />
+      <Suspense fallback={null}>
+        <SculptureCanvas ref={sculptureRef} onFormationChange={setActiveFormationIndex} />
+      </Suspense>
       <div ref={cursorAuraRef} id="cursor-aura" aria-hidden="true" />
 
       {/* Subtle Edge Scrim ensuring high contrast over particles */}
@@ -208,12 +220,10 @@ export const App: React.FC = () => {
         />
       </div>
 
-      {/* Navigation Shell (Desktop Floating Nav, Mobile Bar, Formation HUD, Mobile Bottom Dock) */}
+      {/* Navigation Shell (Desktop Floating Nav, Mobile Bar, Mobile Bottom Dock) */}
       <Navbar
         activeFormationIndex={activeFormationIndex}
-        isPaused={isPaused}
-        onTogglePause={handleTogglePause}
-        onBurst={handleManualBurst}
+        onNavigateSection={handleNavigateSection}
       />
 
       {/* MAIN CONTENT LAYER */}
@@ -223,11 +233,8 @@ export const App: React.FC = () => {
           onResumeDownload={handleResumeDownload}
         />
         <DomainTicker />
-        <AccountGrowthSection
-          onStageTransitionBurst={() => handleCustomBurst(0.42)}
-          onOpenRoleModal={handleOpenRoleModal}
-        />
-        <ExperienceSection onOpenRoleModal={handleOpenRoleModal} />
+        <AccountGrowthSection onStageTransitionBurst={() => handleCustomBurst(0.42)} />
+        <ExperienceSection />
         <SkillsSection />
         <CredentialsSection />
         <ContactSection
@@ -236,9 +243,6 @@ export const App: React.FC = () => {
           onResumeDownload={handleResumeDownload}
         />
       </main>
-
-      {/* Spring Bottom-Sheet Modal (Full Role Scope) */}
-      <RoleBottomSheet roleKey={activeRoleKey} onClose={handleCloseRoleModal} />
 
       {/* Non-Blocking Executive Toast Container */}
       <ToastContainer toasts={toasts} />

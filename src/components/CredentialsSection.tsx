@@ -111,14 +111,14 @@ export const CredentialsSection: React.FC = () => {
 
           {/* Clean Segmented Switcher */}
           <div
-            className="inline-flex flex-wrap rounded-2xl bg-obsidian/90 border border-white/[0.1] p-1.5 gap-1"
+            className="inline-flex flex-nowrap shrink-0 rounded-2xl bg-obsidian/90 border border-white/[0.1] p-1.5 gap-1"
             role="group"
             aria-label="Filter Credentials View"
           >
             {(
               [
                 { id: 'all', label: 'All' },
-                { id: 'education', label: 'Academic Credentials' },
+                { id: 'education', label: 'Academic' },
                 { id: 'leadership', label: 'Leadership' },
               ] as const
             ).map((opt) => {
@@ -129,7 +129,7 @@ export const CredentialsSection: React.FC = () => {
                   type="button"
                   aria-pressed={active}
                   onClick={() => setView(opt.id)}
-                  className={`cred-view-btn rounded-xl px-4 py-2 font-mono text-xs uppercase tracking-wider transition-all min-h-[40px] ${
+                  className={`cred-view-btn whitespace-nowrap rounded-xl px-4 py-2 font-mono text-xs uppercase tracking-wider transition-all min-h-[40px] ${
                     active
                       ? 'bg-champagne/20 text-champagne border border-champagne/40'
                       : 'text-slate-300 hover:text-white border border-transparent'
@@ -279,7 +279,7 @@ export const CredentialsSection: React.FC = () => {
                     Former General Secretary
                   </h4>
                   <p className="text-sm text-slate-200 leading-relaxed">
-                    Dhaka University Students Association of Jhalakathi Sadar Upazilla (
+                    Dhaka University Students Association of Jhalakathi Sadar Upazila (
                     <em>Sugandha</em>)
                   </p>
                 </div>

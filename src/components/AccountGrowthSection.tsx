@@ -6,7 +6,6 @@ import { ShowcaseGrid } from './ShowcaseGrid';
 
 interface AccountGrowthSectionProps {
   onStageTransitionBurst: () => void;
-  onOpenRoleModal: (key: 'beup' | 'bansdoc', triggerEl: HTMLElement | null) => void;
 }
 
 const PILLAR_ACCENTS = [
@@ -17,7 +16,6 @@ const PILLAR_ACCENTS = [
 
 export const AccountGrowthSection: React.FC<AccountGrowthSectionProps> = ({
   onStageTransitionBurst,
-  onOpenRoleModal,
 }) => {
   const sectionRef = useRef<HTMLElement | null>(null);
   const cardBodyRef = useRef<HTMLDivElement | null>(null);
@@ -334,7 +332,7 @@ export const AccountGrowthSection: React.FC<AccountGrowthSectionProps> = ({
         </div>
 
         {/* Sleek 1px-Bordered Executive Showcase Cards with Spotlight Glow & Smooth Image Scale */}
-        <ShowcaseGrid onOpenRoleModal={onOpenRoleModal} />
+        <ShowcaseGrid />
       </div>
     </section>
   );

@@ -3,10 +3,6 @@ import { ArrowUpRight } from 'lucide-react';
 import { EXECUTIVE_SHOWCASES, ExecutiveShowcase } from '../data/portfolioData';
 import { useSmoothScroll } from '../context/SmoothScrollContext';
 
-interface ShowcaseGridProps {
-  onOpenRoleModal: (key: 'beup' | 'bansdoc', triggerEl: HTMLElement | null) => void;
-}
-
 const TONE_SPOTLIGHT: Record<ExecutiveShowcase['tone'], string> = {
   gold: 'spotlight-gold',
   cyan: '',
@@ -25,7 +21,7 @@ const TONE_CTA: Record<ExecutiveShowcase['tone'], string> = {
   cobalt: 'text-blue-300 group-hover:text-blue-200',
 };
 
-export const ShowcaseGrid: React.FC<ShowcaseGridProps> = ({ onOpenRoleModal }) => {
+export const ShowcaseGrid: React.FC = () => {
   const { scrollToHash } = useSmoothScroll();
 
   return (
@@ -92,34 +88,20 @@ export const ShowcaseGrid: React.FC<ShowcaseGridProps> = ({ onOpenRoleModal }) =
                   ))}
                 </div>
 
-                {item.roleModalKey ? (
-                  <button
-                    type="button"
-                    onClick={(e) => onOpenRoleModal(item.roleModalKey!, e.currentTarget)}
-                    className={`inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] font-semibold transition-colors ${TONE_CTA[item.tone]}`}
-                  >
-                    <span>{item.ctaLabel}</span>
-                    <ArrowUpRight
-                      className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                      aria-hidden="true"
-                    />
-                  </button>
-                ) : (
-                  <a
-                    href="#contact"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      scrollToHash('#contact');
-                    }}
-                    className={`inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] font-semibold transition-colors ${TONE_CTA[item.tone]}`}
-                  >
-                    <span>{item.ctaLabel}</span>
-                    <ArrowUpRight
-                      className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                      aria-hidden="true"
-                    />
-                  </a>
-                )}
+                <a
+                  href={item.targetHref}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    scrollToHash(item.targetHref);
+                  }}
+                  className={`inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] font-semibold transition-colors ${TONE_CTA[item.tone]}`}
+                >
+                  <span>{item.ctaLabel}</span>
+                  <ArrowUpRight
+                    className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    aria-hidden="true"
+                  />
+                </a>
               </div>
             </div>
           </article>

@@ -5,11 +5,8 @@ import {
   CheckCircle2,
   ClipboardCopy,
   Copy,
-  Download,
   ExternalLink,
-  Mail,
   MapPin,
-  Phone,
   PhoneOutgoing,
   Send,
 } from 'lucide-react';
@@ -290,7 +287,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                     </span>
                     <button
                       type="button"
-                      onClick={() => handleCopy('whatsapp', LINKS.phoneCompact, 'WhatsApp number')}
+                      onClick={() => handleCopy('whatsapp', LINKS.whatsappDisplay, 'WhatsApp number')}
                       className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider transition-all min-h-[32px] ${
                         copiedKey === 'whatsapp'
                           ? 'bg-emeraldstat/25 border-emeraldstat/50 text-emerald-300'
@@ -368,50 +365,6 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                 </div>
               </div>
             </div>
-
-            <div className="grid grid-cols-2 gap-2.5 mt-7 pt-6 border-t border-white/10">
-              <a
-                href={LINKS.phoneHref}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/15 py-3 text-xs font-mono uppercase tracking-wider text-slate-100 transition-colors min-h-[44px]"
-              >
-                <Phone className="w-3.5 h-3.5 text-champagne" aria-hidden="true" />
-                <span>Call Now</span>
-              </a>
-              <a
-                href={LINKS.whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#25D366]/12 hover:bg-[#25D366]/22 border border-[#25D366]/35 py-3 text-xs font-mono uppercase tracking-wider text-emerald-300 transition-colors min-h-[44px]"
-              >
-                <svg
-                  className="w-3.5 h-3.5 shrink-0"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.1"
-                  aria-hidden="true"
-                >
-                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
-                </svg>
-                <span>WhatsApp</span>
-              </a>
-              <a
-                href={LINKS.emailHref}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/15 py-3 text-xs font-mono uppercase tracking-wider text-slate-100 transition-colors min-h-[44px]"
-              >
-                <Mail className="w-3.5 h-3.5 text-cyanlux" aria-hidden="true" />
-                <span>Email Direct</span>
-              </a>
-              <a
-                href={LINKS.resumeHref}
-                download={LINKS.resumeDownload}
-                onClick={onResumeDownload}
-                className="resume-dl-trigger inline-flex items-center justify-center gap-2 rounded-xl bg-champagne/15 hover:bg-champagne/25 border border-champagne/40 py-3 text-xs font-mono uppercase tracking-wider text-champagne transition-colors min-h-[44px]"
-              >
-                <Download className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Resume PDF</span>
-              </a>
-            </div>
           </div>
 
           {/* Right 7 Cols: Interactive Quick Inquiry Composer */}
@@ -422,7 +375,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                   Quick Inquiry Composer
                 </h3>
                 <p className="text-xs text-slate-400 mt-1">
-                  Select a topic to compose a structured email brief.
+                  Select a topic to send a structured inquiry via Email or WhatsApp.
                 </p>
               </div>
               <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-emerald-300 bg-emeraldstat/15 border border-emeraldstat/30 px-2.5 py-1 rounded-full shrink-0">

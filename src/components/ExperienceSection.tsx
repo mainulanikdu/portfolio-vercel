@@ -1,12 +1,7 @@
 import React, { useRef } from 'react';
-import { PanelBottomOpen } from 'lucide-react';
 import { gsap, useGSAP } from '../lib/gsap';
 
-interface ExperienceSectionProps {
-  onOpenRoleModal: (key: 'beup' | 'bansdoc', triggerEl: HTMLElement | null) => void;
-}
-
-export const ExperienceSection: React.FC<ExperienceSectionProps> = ({ onOpenRoleModal }) => {
+export const ExperienceSection: React.FC = () => {
   const sectionRef = useRef<HTMLElement | null>(null);
 
   useGSAP(
@@ -81,7 +76,7 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({ onOpenRole
             aria-hidden="true"
           />
 
-          <div className="exp-roles-list space-y-9">
+          <div className="exp-roles-list space-y-8">
             {/* ROLE 1: Be-Up Tech Agency (Betopia Group) */}
             <article className="exp-role-card relative">
               <span
@@ -152,27 +147,19 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({ onOpenRole
                   </li>
                 </ul>
 
-                <div className="flex flex-wrap items-center justify-between gap-4 pt-5 border-t border-white/[0.08]">
-                  <div className="flex flex-wrap gap-2">
-                    <span className="font-mono text-[11px] text-slate-300 bg-white/[0.04] border border-white/[0.08] px-2.5 py-1 rounded-lg">
-                      Key Accounts
-                    </span>
-                    <span className="font-mono text-[11px] text-slate-300 bg-white/[0.04] border border-white/[0.08] px-2.5 py-1 rounded-lg">
-                      Business Development
-                    </span>
-                    <span className="font-mono text-[11px] text-slate-300 bg-white/[0.04] border border-white/[0.08] px-2.5 py-1 rounded-lg">
-                      Pipeline Reporting
-                    </span>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={(e) => onOpenRoleModal('beup', e.currentTarget)}
-                    className="role-inspect-btn inline-flex items-center gap-2 rounded-xl bg-cobalt/20 hover:bg-cobalt/35 border border-cyanlux/40 px-4 py-2.5 text-xs font-mono uppercase tracking-wider text-cyanlux transition-all min-h-[44px]"
-                  >
-                    <span>Inspect Full Scope</span>
-                    <PanelBottomOpen className="w-4 h-4" aria-hidden="true" />
-                  </button>
+                <div className="flex flex-wrap gap-2 pt-5 border-t border-white/[0.08]">
+                  <span className="font-mono text-[11px] text-slate-300 bg-white/[0.04] border border-white/[0.08] px-2.5 py-1 rounded-lg">
+                    Key Accounts
+                  </span>
+                  <span className="font-mono text-[11px] text-slate-300 bg-white/[0.04] border border-white/[0.08] px-2.5 py-1 rounded-lg">
+                    Business Development
+                  </span>
+                  <span className="font-mono text-[11px] text-slate-300 bg-white/[0.04] border border-white/[0.08] px-2.5 py-1 rounded-lg">
+                    Pipeline Reporting
+                  </span>
+                  <span className="font-mono text-[11px] text-slate-300 bg-white/[0.04] border border-white/[0.08] px-2.5 py-1 rounded-lg">
+                    Cross-Functional Coordination
+                  </span>
                 </div>
               </div>
             </article>
@@ -225,27 +212,16 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({ onOpenRole
                   </li>
                 </ul>
 
-                <div className="flex flex-wrap items-center justify-between gap-4 pt-5 border-t border-white/[0.08]">
-                  <div className="flex flex-wrap gap-2">
-                    <span className="font-mono text-[11px] text-slate-300 bg-white/[0.04] border border-white/[0.08] px-2.5 py-1 rounded-lg">
-                      Archive &amp; Records
-                    </span>
-                    <span className="font-mono text-[11px] text-slate-300 bg-white/[0.04] border border-white/[0.08] px-2.5 py-1 rounded-lg">
-                      MARC / OPAC
-                    </span>
-                    <span className="font-mono text-[11px] text-slate-300 bg-white/[0.04] border border-white/[0.08] px-2.5 py-1 rounded-lg">
-                      Digitalization
-                    </span>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={(e) => onOpenRoleModal('bansdoc', e.currentTarget)}
-                    className="role-inspect-btn inline-flex items-center gap-2 rounded-xl bg-champagne/15 hover:bg-champagne/25 border border-champagne/40 px-4 py-2.5 text-xs font-mono uppercase tracking-wider text-champagne transition-all min-h-[44px]"
-                  >
-                    <span>Inspect Full Scope</span>
-                    <PanelBottomOpen className="w-4 h-4" aria-hidden="true" />
-                  </button>
+                <div className="flex flex-wrap gap-2 pt-5 border-t border-white/[0.08]">
+                  <span className="font-mono text-[11px] text-slate-300 bg-white/[0.04] border border-white/[0.08] px-2.5 py-1 rounded-lg">
+                    Archive &amp; Records
+                  </span>
+                  <span className="font-mono text-[11px] text-slate-300 bg-white/[0.04] border border-white/[0.08] px-2.5 py-1 rounded-lg">
+                    MARC / OPAC
+                  </span>
+                  <span className="font-mono text-[11px] text-slate-300 bg-white/[0.04] border border-white/[0.08] px-2.5 py-1 rounded-lg">
+                    Digitalization
+                  </span>
                 </div>
               </div>
             </article>

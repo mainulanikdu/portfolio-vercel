@@ -1,3 +1,33 @@
+@import "tailwindcss";
+
+@theme {
+  --color-void: #06080E;
+  --color-obsidian: #0A0F1C;
+  --color-obsidian-deep: #070B14;
+  --color-cobalt: #3B82F6;
+  --color-cyanlux: #06B6D4;
+  --color-champagne: #F5C26B;
+  --color-champagne-deep: #D9A043;
+  --color-emeraldstat: #10B981;
+
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --shadow-obsidian-card: 0 24px 60px -20px rgba(0, 0, 0, 0.82), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --shadow-nav-float: 0 18px 48px -16px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  --shadow-gold-cta: 0 10px 28px -10px rgba(245, 194, 107, 0.55);
+  --shadow-cyan-soft: 0 0 34px -12px rgba(6, 182, 212, 0.42);
+}
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+}
+
 :root {
   --bg-void: #06080E;
   --surface-obsidian: rgba(10, 15, 28, 0.86);
@@ -74,6 +104,7 @@ body {
   line-height: 1.2;
 }
 
+@layer components {
 /* Ambient luxury void radial depth behind WebGL canvas */
 .cinema-void {
   background:
@@ -150,11 +181,8 @@ body {
 }
 
 /* Elevated Obsidian Editorial Glass Cards with Sleek 1px Subtle Hairline Borders */
-:where(.obsidian-card) {
-  position: relative;
-}
-
 .obsidian-card {
+  position: relative;
   background: linear-gradient(180deg, rgba(12, 18, 34, 0.86) 0%, rgba(8, 12, 23, 0.9) 100%);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
@@ -707,6 +735,7 @@ body {
 
 .quick-action-chip:hover {
   transform: translateY(-2px);
+}
 }
 
 /* Reduced Motion Guardrail */
