@@ -146,65 +146,69 @@ export const CredentialsSection: React.FC = () => {
         {showEdu && (
           <div ref={eduBlockRef} id="credentials-education-block" className="space-y-5 sm:space-y-6 mb-9 sm:mb-10">
             {/* Flagship University of Dhaka Tier */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <article className="cred-edu-card obsidian-card spotlight-surface spotlight-gold rounded-3xl p-6 sm:p-8">
-                <div className="flex flex-wrap items-start justify-between gap-4 mb-5">
-                  <div className="inline-flex items-center gap-3">
-                    <div className="w-11 h-11 rounded-2xl bg-champagne/15 border border-champagne/45 text-champagne flex items-center justify-center shrink-0">
-                      <GraduationCap className="w-5 h-5" aria-hidden="true" />
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+              <article className="cred-edu-card obsidian-card spotlight-surface spotlight-gold rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between gap-4 mb-5">
+                    <div className="inline-flex items-center gap-3 min-w-0">
+                      <div className="w-11 h-11 rounded-2xl bg-champagne/15 border border-champagne/45 text-champagne flex items-center justify-center shrink-0">
+                        <GraduationCap className="w-5 h-5" aria-hidden="true" />
+                      </div>
+                      <div className="min-w-0">
+                        <span className="block font-mono text-[10px] uppercase tracking-[0.16em] text-champagne font-semibold truncate">
+                          University of Dhaka
+                        </span>
+                        <span className="block font-mono text-xs text-slate-300">
+                          Postgraduate Degree
+                        </span>
+                      </div>
                     </div>
-                    <div>
-                      <span className="block font-mono text-[10px] uppercase tracking-[0.16em] text-champagne font-semibold">
-                        University of Dhaka
-                      </span>
-                      <span className="block font-mono text-xs text-slate-300">
-                        Postgraduate &middot; 2022
-                      </span>
-                    </div>
+                    <span className="font-mono text-xs font-semibold text-champagne bg-champagne/10 border border-champagne/30 px-3 py-1 rounded-xl shrink-0">
+                      2022
+                    </span>
                   </div>
-                  <span className="font-mono text-xs font-semibold text-champagne bg-champagne/12 border border-champagne/35 px-3 py-1.5 rounded-xl shrink-0">
-                    CGPA: 3.17 / 4.00
-                  </span>
-                </div>
 
-                <h3 className="font-serif card-heading text-2xl font-semibold text-slate-50 mb-1.5">
-                  Master of Arts (MA)
-                </h3>
-                <p className="text-sm sm:text-base text-slate-200 font-medium mb-4">
-                  Information Science and Library Management
-                </p>
+                  <h3 className="font-serif card-heading text-2xl font-semibold text-slate-50 mb-1.5">
+                    Master of Arts (MA)
+                  </h3>
+                  <p className="text-sm sm:text-base text-slate-200 font-medium mb-4">
+                    Information Science and Library Management
+                  </p>
+                </div>
                 <p className="text-sm text-slate-400 leading-relaxed pt-4 border-t border-white/[0.08]">
                   Graduate specialization in structured information governance, organizational
                   knowledge systems, and analytical documentation.
                 </p>
               </article>
 
-              <article className="cred-edu-card obsidian-card spotlight-surface rounded-3xl p-6 sm:p-8">
-                <div className="flex flex-wrap items-start justify-between gap-4 mb-5">
-                  <div className="inline-flex items-center gap-3">
-                    <div className="w-11 h-11 rounded-2xl bg-cobalt/20 border border-cyanlux/35 text-cyanlux flex items-center justify-center shrink-0">
-                      <BookOpenCheck className="w-5 h-5" aria-hidden="true" />
+              <article className="cred-edu-card obsidian-card spotlight-surface rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between gap-4 mb-5">
+                    <div className="inline-flex items-center gap-3 min-w-0">
+                      <div className="w-11 h-11 rounded-2xl bg-cobalt/20 border border-cyanlux/35 text-cyanlux flex items-center justify-center shrink-0">
+                        <BookOpenCheck className="w-5 h-5" aria-hidden="true" />
+                      </div>
+                      <div className="min-w-0">
+                        <span className="block font-mono text-[10px] uppercase tracking-[0.16em] text-cyanlux font-semibold truncate">
+                          University of Dhaka
+                        </span>
+                        <span className="block font-mono text-xs text-slate-300">
+                          Honours Degree
+                        </span>
+                      </div>
                     </div>
-                    <div>
-                      <span className="block font-mono text-[10px] uppercase tracking-[0.16em] text-cyanlux font-semibold">
-                        University of Dhaka
-                      </span>
-                      <span className="block font-mono text-xs text-slate-300">
-                        Honours &middot; 2021
-                      </span>
-                    </div>
+                    <span className="font-mono text-xs font-semibold text-slate-200 bg-white/[0.05] border border-white/15 px-3 py-1 rounded-xl shrink-0">
+                      2021
+                    </span>
                   </div>
-                  <span className="font-mono text-xs font-semibold text-slate-100 bg-white/[0.06] border border-white/15 px-3 py-1.5 rounded-xl shrink-0">
-                    CGPA: 2.83 / 4.00
-                  </span>
-                </div>
 
-                <h3 className="font-serif card-heading text-2xl font-semibold text-slate-50 mb-1.5">
-                  Bachelor of Arts (BA)
-                </h3>
-                <p className="text-sm sm:text-base text-slate-200 font-medium mb-4">
-                  Information Science and Library Management
-                </p>
+                  <h3 className="font-serif card-heading text-2xl font-semibold text-slate-50 mb-1.5">
+                    Bachelor of Arts (BA)
+                  </h3>
+                  <p className="text-sm sm:text-base text-slate-200 font-medium mb-4">
+                    Information Science and Library Management
+                  </p>
+                </div>
                 <p className="text-sm text-slate-400 leading-relaxed pt-4 border-t border-white/[0.08]">
                   Comprehensive academic grounding in information architecture, digital cataloguing,
                   records management, and research methodology.
@@ -212,38 +216,38 @@ export const CredentialsSection: React.FC = () => {
               </article>
             </div>
 
-            {/* Foundational Academic Honors */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <article className="cred-edu-card obsidian-card spotlight-surface rounded-2xl p-6 flex flex-col justify-between">
-                <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
+            {/* Foundational Academic Milestones */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+              <article className="cred-edu-card obsidian-card spotlight-surface rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
+                <div className="flex items-center justify-between gap-3 mb-3">
                   <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-slate-400">
-                    Higher Secondary &middot; 2016
+                    Higher Secondary &middot; Humanities
                   </span>
-                  <span className="font-mono text-xs font-semibold text-slate-100 bg-white/[0.05] border border-white/15 px-3 py-1 rounded-lg">
-                    GPA: 4.21 / 5.00
+                  <span className="font-mono text-xs font-medium text-slate-300 bg-white/[0.04] border border-white/10 px-2.5 py-0.5 rounded-lg shrink-0">
+                    2016
                   </span>
                 </div>
-                <h3 className="font-serif card-heading text-xl font-semibold text-slate-50 mb-1">
-                  Higher Secondary Certificate (HSC), Humanities
+                <h3 className="font-serif card-heading text-xl font-semibold text-slate-50 mb-1.5">
+                  Higher Secondary Certificate (HSC)
                 </h3>
                 <p className="text-sm text-slate-300">Amrita Lal Day College, Barisal</p>
               </article>
 
-              <article className="cred-edu-card obsidian-card spotlight-surface spotlight-gold rounded-2xl p-6 flex flex-col justify-between">
-                <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
+              <article className="cred-edu-card obsidian-card spotlight-surface spotlight-gold rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
+                <div className="flex items-center justify-between gap-3 mb-3">
                   <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-champagne font-semibold">
                     <Award className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>Perfect 5.00 Distinction</span>
+                    <span>Academic Distinction</span>
                   </span>
-                  <span className="font-mono text-xs font-bold text-void bg-gradient-to-r from-[#FBE0A8] to-champagne px-3 py-1 rounded-lg shadow-gold-cta">
-                    GPA: 5.00 / 5.00
+                  <span className="font-mono text-xs font-medium text-champagne bg-champagne/10 border border-champagne/30 px-2.5 py-0.5 rounded-lg shrink-0">
+                    2014
                   </span>
                 </div>
-                <h3 className="font-serif card-heading text-xl font-semibold text-slate-50 mb-1">
-                  Secondary School Certificate (SSC), Humanities
+                <h3 className="font-serif card-heading text-xl font-semibold text-slate-50 mb-1.5">
+                  Secondary School Certificate (SSC)
                 </h3>
                 <p className="text-sm text-slate-300">
-                  Jhalakathi Govt. High School, Jhalakathi &middot; 2014
+                  Jhalakathi Govt. High School, Jhalakathi &middot; Humanities
                 </p>
               </article>
             </div>
